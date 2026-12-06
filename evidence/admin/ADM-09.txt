@@ -1,0 +1,27 @@
+# ADM-09 Admin deletes room 4 that still has a future booking
+Time: 2026-12-05 19:17:06 IST   Response time: 223 ms
+
+--- REQUEST ---
+DELETE https://automationintesting.online/api/room/4
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+
+--- RESPONSE ---
+HTTP 202 Accepted
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65380326d281301-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:47:06 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=yMmB9Jatdjv1YrZ23%2Bj7ta%2BsQLBs%2Bpr3swzrzZKXIbOMYxUmGhuQnqTu1WN9W8qEYUq%2B89imkNnauQVxrFlc8xaxMHA29H9iV3WAdNwzEgiLi%2F2FyokEu7%2FFDLjKHicNV7agO3XV72qsm2%2Fo3U7aDUVcyvg%2BEe0A%2FA%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: Q53JMKWoRVaG48plWVMv1w
+
+

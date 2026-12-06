@@ -1,0 +1,27 @@
+# PERM-05 GET /api/message/count
+Time: 2026-12-05 19:09:26 IST   Response time: 835 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/message/count
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65374fb4b8c0ea4-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:26 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=IL8L6560OKLr2fF14aX3rRU%2BHTjL1jLbMtpftkGjr%2BCMP603UWVnw7igTYs20vRs1qnVyuX46bltit0f9nI94M1TrT%2B6cssPqC44cwW2LS4dqPXoVuxfPBFQHU07g9X3y%2FMqpZz1Cmft0MRzX0WH%2FLdHDuKUT8YSog%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.kxr8
+x-railway-edge: ams1
+x-railway-request-id: JBvGC4nIQOqtoV9L8Hk9cQ
+
+{"count":1}

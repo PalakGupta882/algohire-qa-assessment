@@ -1,0 +1,28 @@
+# MSG-11 Email with spaces only
+Time: 2026-12-05 19:06:04 IST   Response time: 195 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Testa Probington","email":"   ","phone":"01234567890","subject":"Booking enquiry","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65370086d808e3d-MRS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:36:03 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ln6BYciiOyaawZ0ngsIQdqUx3nDzj%2F4Ld0ytJOD0JPSlP5zIURqD3anWZV4cOJkPAy%2By%2B3TkFL%2FOqda34vpEt%2FlpHBEbXSi803X9eH6iy1RNjmFembY4VEAxmhPflRA4%2FtnFQMGhj4LbYf7A1T%2FYswl6hShcFwHsIg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: boMZw-t4Rp2_QWru8Hk9cQ
+
+["Email may not be blank","must be a well-formed email address"]

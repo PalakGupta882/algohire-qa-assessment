@@ -1,0 +1,28 @@
+# ADM-02 Public room list (/ui-api/room) after create
+Time: 2026-12-05 19:17:04 IST   Response time: 219 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/ui-api/room
+Content-Type: application/json
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653802818e91301-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:04 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=EMVBVUG130FRhw4bNajDwJ3cEnEXdI%2BDs6IJKFnFu%2FeBvfm1Jd5z1Jw89A5aWcXORukw2%2BbgW0rId3zuJOHpbqTRrRwRp5ZCSLa1e7BBBQI80M8dxP6oxI%2FfauDevYzuZ9TMZhxkcmSB3XiUGS%2BiLwOIL1RWAmVpUQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: Lf1ukIH0R5KPVLuBw9P4nw
+
+{"rooms":[{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"},{"accessible":true,"description":"Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl. ","features":["TV","Radio","Safe"],"image":"/images/room2.jpg","roomName":"102","roomPrice":150,"roomid":2,"type":"Double"},{"accessible":true,"description":"Etiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex. ","features":["Radio","WiFi","Safe"],"image":"/images/room3.jpg","roomName":"103","roomPrice":225,"roomid":3,"type":"Suite"},{"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":120,"roomid":4,"type":"Family"}]}

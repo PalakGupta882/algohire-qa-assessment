@@ -1,0 +1,28 @@
+# ADM-05 Guest books room 4 for 1-3 Oct 2027 (website endpoint)
+Time: 2026-12-05 19:17:05 IST   Response time: 233 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":4,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"email":"testa.probington@example.com","phone":"01234567890"}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653802c5f981301-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:05 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9ZyUDv%2Bx9Ksl24lWiafWh3q%2Fx3VI1Ky7e3YJM2toDXn4uK7SfSd5nop5R%2FgpbKydsvPKbtJAfqiiMTEZy052aQLAqI%2BUsLmpoUtP6UjsKBpO0xbkX%2FaZL5tVBA2oXUkG%2FL6UwLBrjHFCTz%2BQitxJNnVtfGU%2Flb5Pww%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: JFGEGdhZS0q6r9cWALIuDA
+
+{"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}

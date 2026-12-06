@@ -1,0 +1,27 @@
+# WEB-API-01 GET /api/room
+Time: 2026-12-05 19:00:23 IST   Response time: 664 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/room
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65367b9e80aad9f-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:30:23 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6rNHjvAwLDw4K8%2F5ckru%2B9qawhWrbMIv1sGzH%2FPuYW9f0yBeKg%2Bkw864raZXUqzTXHPhrh9Lu2RwP1Xr7rEYe7YOsbqWwZbTedsCR37fM24P8n4GuoScoQ%2BeWG9vySqMaHNvFFNqj4WFr93XQ6EJxQ7r3qQOBJyaDQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: lKRBa47DTDOA2h1rnbOCzg
+
+{"rooms":[{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"},{"accessible":true,"description":"Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl. ","features":["TV","Radio","Safe"],"image":"/images/room2.jpg","roomName":"102","roomPrice":150,"roomid":2,"type":"Double"},{"accessible":true,"description":"Etiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex. ","features":["Radio","WiFi","Safe"],"image":"/images/room3.jpg","roomName":"103","roomPrice":225,"roomid":3,"type":"Suite"},{"accessible":true,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8473","roomPrice":137,"roomid":4,"type":"Single"}]}

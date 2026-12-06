@@ -1,0 +1,38 @@
+# API-38 POST text/xml body (doc example)
+Time: 2026-12-05 18:58:50 IST   Response time: 232 ms
+
+--- REQUEST ---
+POST https://restful-booker.herokuapp.com/booking
+Content-Type: text/xml
+Accept: application/xml
+
+<booking><firstname>Xml</firstname><lastname>Guestg7nqo</lastname><totalprice>111</totalprice><depositpaid>true</depositpaid><bookingdates><checkin>2027-04-01</checkin><checkout>2027-04-02</checkout></bookingdates><additionalneeds>Breakfast</additionalneeds></booking>
+
+--- RESPONSE ---
+HTTP 200 OK
+content-length: 457
+content-type: text/html; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:50 GMT
+etag: W/"1c9-dHSuXS2OtydL0/N5YgnzRTS2/yE"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=xmAb%2F2Ol18WKoWQAhQFXBCMJCSAPoSdYpADhaZr%2F7II%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477330"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=xmAb%2F2Ol18WKoWQAhQFXBCMJCSAPoSdYpADhaZr%2F7II%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477330"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+<?xml version='1.0'?>
+<created-booking>
+    <bookingid>4152</bookingid>
+    <booking>
+        <firstname>Xml</firstname>
+        <lastname>Guestg7nqo</lastname>
+        <totalprice>111</totalprice>
+        <depositpaid>true</depositpaid>
+        <bookingdates>
+            <checkin>2027-04-01</checkin>
+            <checkout>2027-04-02</checkout>
+        </bookingdates>
+        <additionalneeds>Breakfast</additionalneeds>
+    </booking>
+</created-booking>

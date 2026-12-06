@@ -1,0 +1,27 @@
+{
+  "name": "restful-booker (public)",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://restful-booker.herokuapp.com",
+      "enabled": true
+    },
+    {
+      "key": "rb_username",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "rb_password",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "max_ms",
+      "value": "3000",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

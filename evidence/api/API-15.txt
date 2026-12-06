@@ -1,0 +1,25 @@
+# API-15 PUT with a partial body (as the PATCH doc example shows)
+Time: 2026-12-05 18:58:44 IST   Response time: 233 ms
+
+--- REQUEST ---
+PUT https://restful-booker.herokuapp.com/booking/4070
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+{"firstname":"James","lastname":"Brown"}
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+content-length: 11
+content-type: text/plain; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:44 GMT
+etag: W/"b-EFiDB1U+dmqzx9Mo2UjcZ1SJPO8"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=TvRx238n7V3BXL6ZL3A%2FrTNzXjODQ7IJ1viXSxH77F4%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477324"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=TvRx238n7V3BXL6ZL3A%2FrTNzXjODQ7IJ1viXSxH77F4%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477324"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+Bad Request

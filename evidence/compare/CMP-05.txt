@@ -1,0 +1,28 @@
+# CMP-05 depositpaid true (UI always sends false)
+Time: 2026-12-05 19:03:51 IST   Response time: 206 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":2,"firstname":"Testa","lastname":"Probington","depositpaid":true,"bookingdates":{"checkin":"2027-08-10","checkout":"2027-08-12"},"email":"testa.probington@example.com","phone":"01234567890"}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536cc91f428b7c-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:33:50 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=vBIdZrOrAOw5sYPX%2BUsL3njDdjrCZpQCY2P5mbbu72lqSZLGbKOzxrnxG7dOHsTeG2VEPYZjKdvQSFTDTaW2ByNj9XFRxK9Qb01G6SMja6DVLdB9RuNihaYnY7dLw3fmeBdBApuvrHWwf4d3X82j11kJZ3HgJEcQAg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: QNf1ho7PQluNCtVhm3z_FQ
+
+{"bookingdates":{"checkin":"2027-08-10","checkout":"2027-08-12"},"bookingid":6,"depositpaid":true,"firstname":"Testa","lastname":"Probington","roomid":2}

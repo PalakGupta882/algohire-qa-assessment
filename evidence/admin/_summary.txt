@@ -1,0 +1,11 @@
+ADM-01 201 Admin creates room Q3879 (Family, £120) => {"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":120,"roomid":4,"type":"Family"}
+ADM-02 200 Public room list (/ui-api/room) after create => 1:101:Single:£100, 2:102:Double:£150, 3:103:Suite:£225, 4:Q3879:Family:£120
+ADM-03 201 Admin creates a second room with the SAME number => {"accessible":false,"description":"Duplicate number check","features":[],"image":"/images/room1.jpg","roomName":"Q3879","roomPrice":90,"roomid":5,"type":"Single"}
+ADM-04 400 Admin creates a room with price 0 => {"error":"BAD_REQUEST","errorCode":400,"errorMessage":"Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.automationintesting.model.db.Room> com.automationintesti
+ADM-05 201 Guest books room 4 for 1-3 Oct 2027 (website endpoint) => {"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}
+ADM-06 202 Admin changes room 4 price £120 -> £95 => {"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":95,"roomid":4,"type":"Family"}
+ADM-07 200 Public room 4 after price change => roomPrice=95
+ADM-08 200 Admin booking list for room 4 (what admin sees about the guest's booking) => {"bookings":[{"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}]}
+ADM-09 202 Admin deletes room 4 that still has a future booking => 
+ADM-10 200 Booking 6 after its room was deleted => {"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}
+ADM-11 500 Public reservation data for deleted room 4 => {"timestamp":"2026-12-05T13:47:37.536Z","status":500,"error":"Internal Server Error","path":"/room/4"}

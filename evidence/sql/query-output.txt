@@ -1,0 +1,256 @@
+# Part 5 query output
+Engine: PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit (PGlite, run locally with npm run sql)
+Run at: 2026-12-05 19:13:45 IST
+Source: sql/queries.sql
+
+=== Q1: Every room with its number of confirmed bookings and total booked value; LEFT JOIN keeps rooms with none (0), LOWER() also counts the 'Confirmed' row.
+room_id | room_number | room_type | confirmed_bookings | total_booked_value
+--------+-------------+-----------+--------------------+-------------------
+1       | 101         | Single    | 2                  | 17500             
+2       | 102         | Double    | 3                  | 28000             
+3       | 103         | Twin      | 1                  | 3800              
+4       | 201         | Family    | 2                  | 40500             
+5       | 202         | Suite     | 0                  | 0                 
+6       | 101         | Double    | 1                  | 4000              
+7       | 203         | Single    | 0                  | 0                 
+(7 rows)
+
+=== Q1b: Same query with an exact status match, to show what a case-sensitive report would miss (room 4 drops from 2 bookings to 1).
+room_id | confirmed_exact_match | value_exact_match
+--------+-----------------------+------------------
+1       | 2                     | 17500            
+2       | 3                     | 28000            
+3       | 1                     | 3800             
+4       | 1                     | 19500            
+5       | 0                     | 0                
+6       | 1                     | 4000             
+7       | 0                     | 0                
+(7 rows)
+
+=== Q2: Guests with more than one booking (any status), using GROUP BY and HAVING on the guest id.
+guest_id | firstname | lastname | email                     | bookings
+---------+-----------+----------+---------------------------+---------
+1        | Rahul     | Verma    | rahul.verma@example.com   | 2       
+2        | Meera     | Nair     | meera.nair@example.com    | 2       
+6        | Daniel    | Joseph   | daniel.joseph@example.com | 2       
+(3 rows)
+
+=== Q2b: The same per real person (case-insensitive email): guest ids 1 and 4 are one person with 3 bookings, which Q2 cannot see.
+person_email              | guest_ids | bookings
+--------------------------+-----------+---------
+rahul.verma@example.com   | 1,4       | 3       
+daniel.joseph@example.com | 6         | 2       
+meera.nair@example.com    | 2         | 2       
+(3 rows)
+
+=== Q3: Rooms free for the nights of 12 and 13 March (stay 2026-03-12 to the morning of 2026-03-14); any non-cancelled booking that overlaps blocks the room.
+room_id | room_number | room_type | price_per_night
+--------+-------------+-----------+----------------
+2       | 102         | Double    | 4000           
+3       | 103         | Twin      | 3800           
+4       | 201         | Family    | 6500           
+5       | 202         | Suite     | NULL           
+7       | 203         | Single    | 0              
+(5 rows)
+
+=== Q3b: The same check by physical room number: '101' is two room ids (1 and 6), so a guest put in "free" room id 6 would walk into a booked room.
+room_number | free_12_to_14_march
+------------+--------------------
+101         | false              
+102         | true               
+103         | true               
+201         | true               
+202         | true               
+203         | true               
+(6 rows)
+
+=== Q4: Nights booked per room in March 2026: each confirmed stay is clipped to [1 Mar, 1 Apr), invalid ranges (checkout <= checkin) are left out; CASE because LEAST/GREATEST ignore NULLs.
+room_id | room_number | nights_booked_march
+--------+-------------+--------------------
+1       | 101         | 7                  
+2       | 102         | 3                  
+3       | 103         | 0                  
+4       | 201         | 3                  
+5       | 202         | 0                  
+6       | 101         | 1                  
+7       | 203         | 0                  
+(7 rows)
+
+=== Q4b: Distinct occupied nights per room in March (one night counts once): room 1 shows 7 booked nights in Q4 but only 5 real nights, because of the double booking.
+room_id | room_number | distinct_nights_march
+--------+-------------+----------------------
+1       | 101         | 5                    
+2       | 102         | 3                    
+3       | 103         | 0                    
+4       | 201         | 3                    
+5       | 202         | 0                    
+6       | 101         | 1                    
+7       | 203         | 0                    
+(7 rows)
+
+=== A01: Bookings for a room that does not exist (booking 6 -> room 9).
+booking_id | room_id | checkin    | checkout   | status   
+-----------+---------+------------+------------+----------
+6          | 9       | 2026-03-08 | 2026-03-09 | confirmed
+(1 row)
+
+=== A02: Bookings for a guest that does not exist (booking 7 -> guest 42).
+booking_id | guest_id | totalprice | status   
+-----------+----------+------------+----------
+7          | 42       | 12000      | confirmed
+(1 row)
+
+=== A03: Captured payment for a booking that does not exist (payment 7 -> booking 15, 4000 taken).
+payment_id | booking_id | amount | status   | paid_at            
+-----------+------------+--------+----------+--------------------
+7          | 15         | 4000   | captured | 2026-02-24 13:00:00
+(1 row)
+
+=== A04: Message from a guest that does not exist (message 3 -> guest 99, an unread "Refund request").
+message_id | guest_id | subject        | is_read
+-----------+----------+----------------+--------
+3          | 99       | Refund request | false  
+(1 row)
+
+=== A05: Bookings whose checkout is not after checkin (booking 3: -2 nights, booking 4: 0 nights but charged 3800).
+booking_id | room_id | checkin    | checkout   | nights | totalprice
+-----------+---------+------------+------------+--------+-----------
+3          | 2       | 2026-03-05 | 2026-03-03 | -2     | 8000      
+4          | 3       | 2026-03-20 | 2026-03-20 | 0      | 3800      
+(2 rows)
+
+=== A06: Double bookings: two non-cancelled bookings for the same room id on overlapping nights (bookings 1 and 2, room 1, nights 12-13 March).
+booking_a | booking_b | room_id | overlap_from | overlap_to
+----------+-----------+---------+--------------+-----------
+1         | 2         | 1       | 2026-03-12   | 2026-03-14
+(1 row)
+
+=== A07: Duplicate room numbers ('101' is room 1 Single and room 6 Double); combined with A06 the physical room 101 is sold 3 times for 12 March.
+room_number | rooms_with_this_number | room_ids          
+------------+------------------------+-------------------
+101         | 2                      | 1:Single, 6:Double
+(1 row)
+
+=== A07: Duplicate room numbers ('101' is room 1 Single and room 6 Double); combined with A06 the physical room 101 is sold 3 times for 12 March. (continued)
+room_number | booking_id | room_id | guest_id | checkin    | checkout   | status   
+------------+------------+---------+----------+------------+------------+----------
+101         | 1          | 1       | 1        | 2026-03-10 | 2026-03-14 | confirmed
+101         | 2          | 1       | 2        | 2026-03-12 | 2026-03-15 | confirmed
+101         | 11         | 6       | 6        | 2026-03-12 | 2026-03-13 | confirmed
+(3 rows)
+
+=== A08: Rooms with no price or a zero price (room 5 NULL, room 7 = 0): bookable for nothing, and NULL breaks every price calculation.
+room_id | room_number | room_type | price_per_night
+--------+-------------+-----------+----------------
+5       | 202         | Suite     | NULL           
+7       | 203         | Single    | 0              
+(2 rows)
+
+=== A09: Total price does not equal nights x room price (booking 8 charged 21000 for 3 x 6500 = 19500; bookings 3 and 4 charged for <= 0 nights).
+booking_id | room_id | nights | price_per_night | expected_total | stored_total
+-----------+---------+--------+-----------------+----------------+-------------
+3          | 2       | -2     | 4000            | -8000          | 8000        
+4          | 3       | 0      | 3800            | 0              | 3800        
+8          | 4       | 3      | 6500            | 19500          | 21000       
+(3 rows)
+
+=== A10: Status values that are not one of the expected lower-case values ('Confirmed' on booking 8): exact-match reports miss it (see Q1b).
+status    | bookings | booking_ids        
+----------+----------+--------------------
+Confirmed | 1        | 8                  
+cancelled | 1        | 9                  
+confirmed | 9        | 1,2,3,4,5,6,7,10,11
+(3 rows)
+
+=== A11: Duplicate captured charges (payments 2 and 3: booking 2 charged 7500 twice in the same minute).
+booking_id | amount | kind   | paid_at             | times_captured | payment_ids
+-----------+--------+--------+---------------------+----------------+------------
+2          | 7500   | charge | 2026-02-03 11:31:00 | 2              | 2,3        
+(1 row)
+
+=== A12: Money captured does not match the booking (booking 2 paid 15000 for 7500, booking 8 paid 25000 for 21000, cancelled booking 9 kept 7600 with no refund).
+booking_id | status    | totalprice | captured | refunded
+-----------+-----------+------------+----------+---------
+2          | confirmed | 7500       | 15000    | 0       
+8          | Confirmed | 21000      | 25000    | 0       
+9          | cancelled | 7600       | 7600     | 0       
+(3 rows)
+
+=== A13: depositpaid = TRUE but no captured payment exists (booking 7: none at all; booking 11: its only charge failed).
+booking_id | depositpaid | payments
+-----------+-------------+---------
+7          | true        | NULL    
+11         | true        | 8:failed
+(2 rows)
+
+=== A14: Payment captured before its booking was created (payment 9 at 08:40, booking 6 created 08:45).
+payment_id | booking_id | paid_at             | booking_created_at 
+-----------+------------+---------------------+--------------------
+9          | 6          | 2026-02-15 08:40:00 | 2026-02-15 08:45:00
+(1 row)
+
+=== A15: Booking created after the stay had already ended (booking 5 created 20 Feb for 10-13 Feb).
+booking_id | checkin    | checkout   | created_at         
+-----------+------------+------------+--------------------
+5          | 2026-02-10 | 2026-02-13 | 2026-02-20 12:00:00
+(1 row)
+
+=== A16: Bookings or messages created before the guest record existed (guest 8 created 25 Feb; booking 9 and message 4 on 22 Feb).
+kind    | id | guest_id | created_at          | guest_created_at
+--------+----+----------+---------------------+-----------------
+booking | 9  | 8        | 2026-02-22 07:40:00 | 2026-02-25      
+message | 4  | 8        | 2026-02-22 07:45:00 | 2026-02-25      
+(2 rows)
+
+=== A17: Duplicate guest records for one person (guests 1 and 4: same name and phone, email differs only by case).
+email_normalised        | guest_rows | guest_ids
+------------------------+------------+----------
+rahul.verma@example.com | 2          | 1,4      
+(1 row)
+
+=== A18: Invalid email address (guest 5: 'fatima.khanexample.com' has no @), so confirmations cannot be sent.
+guest_id | email                 
+---------+-----------------------
+5        | fatima.khanexample.com
+(1 row)
+
+=== A19: Phones that break the website's own rule (required, 11-21 chars): guest 3 has none, and every other stored phone is 10 digits.
+guest_id | phone      | phone_length
+---------+------------+-------------
+1        | 9800000001 | 10          
+2        | 9800000002 | 10          
+3        | NULL       | NULL        
+4        | 9800000001 | 10          
+5        | 9800000005 | 10          
+6        | 9800000006 | 10          
+7        | 9800000007 | 10          
+8        | 9800000008 | 10          
+(8 rows)
+
+=== Constraint check: each proposed constraint applied to the current data (expected: REJECTED)
+A01  REJECTED: insert or update on table "bookings" violates foreign key constraint "fk_booking_room"
+     ALTER TABLE bookings ADD CONSTRAINT fk_booking_room  FOREIGN KEY (room_id)  REFERENCES rooms(id);
+A02  REJECTED: insert or update on table "bookings" violates foreign key constraint "fk_booking_guest"
+     ALTER TABLE bookings ADD CONSTRAINT fk_booking_guest FOREIGN KEY (guest_id) REFERENCES guests(id);
+A03  REJECTED: insert or update on table "payments" violates foreign key constraint "fk_payment_booking"
+     ALTER TABLE payments ADD CONSTRAINT fk_payment_booking FOREIGN KEY (booking_id) REFERENCES bookings(id);
+A04  REJECTED: insert or update on table "messages" violates foreign key constraint "fk_message_guest"
+     ALTER TABLE messages ADD CONSTRAINT fk_message_guest FOREIGN KEY (guest_id) REFERENCES guests(id);
+A05  REJECTED: check constraint "chk_dates" of relation "bookings" is violated by some row
+     ALTER TABLE bookings ADD CONSTRAINT chk_dates CHECK (checkout > checkin);
+A06  REJECTED: could not create exclusion constraint "no_double_booking"
+     ALTER TABLE bookings ADD CONSTRAINT no_double_booking EXCLUDE USING gist (room_id WITH =, daterange(checkin, checkout) WITH &&) WHERE (LOWER(status) <> 'cancelled' AND checkout > checkin);
+A07  REJECTED: could not create unique index "uq_room_number"
+     ALTER TABLE rooms ADD CONSTRAINT uq_room_number UNIQUE (room_number);
+A08  REJECTED: check constraint "chk_price" of relation "rooms" is violated by some row
+     ALTER TABLE rooms ADD CONSTRAINT chk_price CHECK (price_per_night IS NOT NULL AND price_per_night > 0);
+A10  REJECTED: check constraint "chk_status" of relation "bookings" is violated by some row
+     ALTER TABLE bookings ADD CONSTRAINT chk_status CHECK (status IN ('confirmed','cancelled'));
+A11  REJECTED: could not create unique index "uq_one_capture"
+     CREATE UNIQUE INDEX uq_one_capture ON payments (booking_id) WHERE kind = 'charge' AND status = 'captured';
+A17  REJECTED: could not create unique index "uq_guest_email"
+     CREATE UNIQUE INDEX uq_guest_email ON guests (LOWER(email));
+A18  REJECTED: check constraint "chk_email" of relation "guests" is violated by some row
+     ALTER TABLE guests ADD CONSTRAINT chk_email CHECK (email ~* '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$');
+A19  REJECTED: column "phone" of relation "guests" contains null values
+     ALTER TABLE guests ALTER COLUMN phone SET NOT NULL;

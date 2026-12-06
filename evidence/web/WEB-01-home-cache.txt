@@ -1,0 +1,34 @@
+# WEB-01 Home page cache headers vs /api/room
+Time: 2026-12-05 19:01:03 IST (local clock, Windows 11)
+
+--- GET https://automationintesting.online/ (response headers) ---
+HTTP/1.1 200 OK
+Date: Sat, 05 Dec 2026 13:30:56 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: s-maxage=31536000
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZOodMGUsd2%2BitR9pMDpM8boh33FlYAhkgZN57nhN2ro4f0byzJ4ctOAN7psh59bbm7uWg8eX0gd5asOQXUyR1lw0Prze3%2Bwe96q0jlU%2FVM8y7u8OYgG%2BdET5N2yIN1O%2FvHFhekKG1dR2hGvJVDKXY0o9Ga%2FSyGkCIA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+x-railway-request-id: 0z37FI5zSuiPouiFs_GTAg
+x-railway-edge: cdg1
+x-hikari-trace: cdg1.e9jw
+cf-cache-status: DYNAMIC
+CF-RAY: a65368850ad89d99-MRS
+alt-svc: h3=":443"; ma=86400
+
+--- Rooms rendered in the home page HTML (price lines) ---
+
+--- GET /api/room at the same time ---
+1 101 Single 100
+2 102 Double 150
+3 103 Suite 225
+4 8473 Single 137
+5 8483 Single 137

@@ -1,0 +1,29 @@
+# ADM-10 Booking 6 after its room was deleted
+Time: 2026-12-05 19:17:06 IST   Response time: 197 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/booking/6
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6538033bbd7feb8-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:06 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ATA15p4sxWOxriov3ieo18pamKy4h7C85nI1dB%2FBlATOXqdf%2Bul7rw20Wym78MQ8lM1xGSYinQW8sc6SSU9oCbPeOMMX5K9Edzw0FSdWwkskGSI6hxCEW8nu80IJlYb2xQieeXkjOg5fmQ98GZelqAZWGdEoSIpjtw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: iu8xgVCKQzmkhKR7EuroCg
+
+{"bookingdates":{"checkin":"2027-10-01","checkout":"2027-10-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}

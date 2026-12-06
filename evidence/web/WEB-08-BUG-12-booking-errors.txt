@@ -1,0 +1,18 @@
+# BUG-12 Booking form: empty submit
+Time: 2026-12-05 19:24:10 IST
+Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+
+POST /ui-api/booking request body:
+{"roomid":1,"firstname":"","lastname":"","depositpaid":false,"bookingdates":{"checkin":"2029-05-01","checkout":"2029-05-03"},"email":"","phone":""}
+
+Response: HTTP 400
+{"errors":["must not be empty","size must be between 11 and 21","must not be empty","size must be between 3 and 30","Firstname should not be blank","size must be between 3 and 18","Lastname should not be blank"]}
+
+Text shown on the page:
+must not be empty
+size must be between 11 and 21
+must not be empty
+size must be between 3 and 30
+Firstname should not be blank
+size must be between 3 and 18
+Lastname should not be blank

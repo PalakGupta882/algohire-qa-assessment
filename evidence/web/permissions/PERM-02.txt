@@ -1,0 +1,25 @@
+# PERM-02 GET /api/booking
+Time: 2026-12-05 19:09:21 IST   Response time: 729 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/booking
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65374e05956796d-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:39:22 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=w9%2BJgcoZx0OSRTazWcEPlFXtOVz1mr2FrRbqoWIMlMRmPPYXRuB09ca85ZrUZGeTQRNEtFC9zGVOXzdSiS0UJDNJm0pahBqrIrSs3jEVAcZPyR%2FrvqMEbMBkGQPJk8oeKsVIP8zaonAk%2Fr7Xuva6pOIg5HJ1YImX%2Bg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: Rcz3f3wsR7WsmFv85nX1uw
+
+

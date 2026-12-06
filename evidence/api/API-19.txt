@@ -1,0 +1,22 @@
+# API-19 DELETE without auth
+Time: 2026-12-05 18:58:45 IST   Response time: 232 ms
+
+--- REQUEST ---
+DELETE https://restful-booker.herokuapp.com/booking/4070
+
+
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+content-length: 9
+content-type: text/plain; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:45 GMT
+etag: W/"9-PatfYBLj4Um1qTm5zrukoLhNyPU"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=CBngj4xG2ICdVrf8ewZmgZRrKLu9zl7l6HAGORq8Wjs%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477325"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=CBngj4xG2ICdVrf8ewZmgZRrKLu9zl7l6HAGORq8Wjs%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477325"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+Forbidden

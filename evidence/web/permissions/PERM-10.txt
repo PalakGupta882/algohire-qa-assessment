@@ -1,0 +1,27 @@
+# PERM-10 List messages without login
+Time: 2026-12-05 19:09:41 IST   Response time: 623 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/message
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6537558586e0bbf-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:41 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=vG3CDnxH1u4Q5hR3GubRopfk74MFE3jsyLnY4apRhaNHjRC47mHSokFnaQ0XiYUrmmDuXg0nLMdpYnP2Z3t%2FAUU1Ra9K2Hkyl%2FsnFo24yiqHdH%2BL5iN5euDVBfNu7koxQ1M8zQQAdPEdha%2FtQG9rhXJOM5MIasOWqw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: KGnD9ZTDTj2B-SyFnTga3g
+
+{"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Privacy Probe","read":false,"subject":"Privacy check"}]}

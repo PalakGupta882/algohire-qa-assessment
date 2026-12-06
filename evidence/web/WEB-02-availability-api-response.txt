@@ -1,0 +1,27 @@
+# WEB-02 Availability 2027-06-01..03: UI API returns 5 free rooms (page shows 3)
+Time: 2026-12-05 19:02:19 IST   Response time: 590 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/ui-api/room?checkin=2027-06-01&checkout=2027-06-03
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536a921fc6fe9f-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:32:20 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2FBFqN2TL467nExLYjWS0jUOcW2TxmAenaf4B3r4DOXVH70O4dD6oQZ0jLRj60UasVkoY%2BJgkognY7BG8HiJucaFnKFD7YZS%2B6o0vlfHBNw%2FDwvzkEyjrpQPNqCtc98Yq31kTGwZMYe56nF%2BHoR0%2B1eCHfut0GPRGoQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: FXJ0ASHYTHyx43zL21mRUA
+
+{"rooms":[{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"},{"accessible":true,"description":"Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl. ","features":["TV","Radio","Safe"],"image":"/images/room2.jpg","roomName":"102","roomPrice":150,"roomid":2,"type":"Double"},{"accessible":true,"description":"Etiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex. ","features":["Radio","WiFi","Safe"],"image":"/images/room3.jpg","roomName":"103","roomPrice":225,"roomid":3,"type":"Suite"},{"accessible":true,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8473","roomPrice":137,"roomid":4,"type":"Single"},{"accessible":false,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8483","roomPrice":137,"roomid":5,"type":"Single"}]}

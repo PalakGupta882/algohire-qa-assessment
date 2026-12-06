@@ -1,0 +1,28 @@
+# PERM-09 Create a made-up message, then read it back without login
+Time: 2026-12-05 19:09:40 IST   Response time: 1037 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Privacy Probe","email":"privacy.probe@example.com","phone":"01234567899","subject":"Privacy check","description":"Made-up message to check who can read it back."}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6537553ac51fa5f-SIN
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:41 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HnN9Z1Lom%2F%2Bo31jacoHf4wVImXYeAjl7mczdCD3WwbYVYiDwSPdwpaB8wRpbEOMRkh8SOzUaPxsvVn3dSFkB1iS6pLi6C%2BZqxHkfZNFpef320EyEateY1XaRooudIvn5wu%2B8OZ7otZJPlGmw5g%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: sin1.hs0s
+x-railway-edge: sin1
+x-railway-request-id: neWkCK72S6S__pZU63j4Ww
+
+{"description":"Made-up message to check who can read it back.","email":"privacy.probe@example.com","messageid":2,"name":"Privacy Probe","phone":"01234567899","subject":"Privacy check"}

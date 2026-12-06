@@ -1,0 +1,25 @@
+# PERM-12 Mark my own message as read without login
+Time: 2026-12-05 19:09:56 IST   Response time: 778 ms
+
+--- REQUEST ---
+PUT https://automationintesting.online/api/message/2/read
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65375bbad8d98ef-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:39:57 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=3ps9NH7HD60REbVc1iMQkCS1MCA1rUL1rQN5MaX09h7XE8h%2FeNWM9FuHxcduQpVscfbyfzUyvl%2Be%2B%2Bgz%2F9WJcAPxZh4VS%2F%2BgERXWdGhFERTSh2GRCNCY%2F6rslm%2F2fZXokmuV4NViZ0S0SqlB1JYMxlpSXUlq6VfoVw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: 3myN3Cm5Rym4uXsKm3z_FQ
+
+

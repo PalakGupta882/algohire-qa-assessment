@@ -1,0 +1,26 @@
+# PERM-04 GET /api/report
+Time: 2026-12-05 19:09:24 IST   Response time: 1219 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/report
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65374f448f9e243-MRS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:25 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GNac2H6D1is1S2uM1fr5yJ%2F0N3J8JqtV2bLYCoCVhFfnnw2qTFzJ8FNJ%2BpTY7YyatvWgmhpjIsFyiB5wvji%2Bk3VdiKjP93obCM7ogY3bBExZ1KudtyynWQFuzXEpD4KSB9CQ2xVdZAIMUVQk1V7cqWQFDl2r6EY5Uw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.e9jw
+x-railway-edge: cdg1
+x-railway-request-id: lqDSay0_TeqcZPJsnTga3g
+
+{"timestamp":"2026-12-05T13:39:25.544Z","status":400,"error":"Bad Request","path":"/report/"}

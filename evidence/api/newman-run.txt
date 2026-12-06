@@ -1,0 +1,298 @@
+# Newman run of api/collection.json
+Run at: 2026-12-05 19:31:58 IST on Windows 11 Home 10.0.26300, Node v24.18.0, newman 6.2.3
+Folders 02-04 assert correct behaviour: each failure names the bug it proves (report/report.pdf).
+
+Restful-booker: QA assessment
+
+□ 01 Chained flow: token > create > read > search > update > patch > delete > gone
+└ 1. Health check (ping)
+  GET https://restful-booker.herokuapp.com/ping [201 Created, 755B, 728ms]
+  √  status is 201 (as the docs show)
+  √  body says Created
+  √  responds in under 3000 ms
+
+└ 2. Create token (credentials from environment)
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 778B, 221ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  token is a non-empty string
+  √  no failure reason in body
+  √  responds in under 3000 ms
+
+└ 3. Create booking
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 962B, 216ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  bookingid is a positive number
+  √  booking echoes what was sent
+  √  responds in under 3000 ms
+
+└ 4. Read booking back
+  GET https://restful-booker.herokuapp.com/booking/478 [200 OK, 934B, 217ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  stored guest and dates match the created booking
+  √  responds in under 3000 ms
+
+└ 5. Search by guest name finds it
+  GET https://restful-booker.herokuapp.com/booking?firstname=Chain&lastname=Flow1796479319604 [200 OK, 770B, 225ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  result contains the new booking id
+  √  responds in under 3000 ms
+
+└ 6. Update booking (PUT, token in Cookie)
+  PUT https://restful-booker.herokuapp.com/booking/478 [200 OK, 939B, 218ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  all updated fields are returned
+  √  responds in under 3000 ms
+
+└ 7. Partial update (PATCH) changes only what is sent
+  PATCH https://restful-booker.herokuapp.com/booking/478 [200 OK, 942B, 218ms]
+  √  status is 200
+  √  Content-Type is JSON
+  √  sent fields changed
+  √  fields not sent are kept from the PUT
+  √  responds in under 3000 ms
+
+└ 8. Delete booking (token in Cookie)
+  DELETE https://restful-booker.herokuapp.com/booking/478 [201 Created, 755B, 219ms]
+  √  status is 201 (as the docs show; REST would use 200/204)
+  √  body says Created
+  √  responds in under 3000 ms
+
+└ 9. Deleted booking is gone
+  GET https://restful-booker.herokuapp.com/booking/478 [404 Not Found, 759B, 218ms]
+  √  status is 404
+  √  body says Not Found
+  √  responds in under 3000 ms
+
+□ 02 Authentication and permissions
+└ Setup: booking to attack
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 961B, 222ms]
+  √  setup booking created
+
+└ Auth: wrong password gives no token
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 767B, 220ms]
+  √  no token is issued
+  1. BUG-07: wrong credentials should return 401, not 200
+
+└ Auth: empty body gives no token
+  POST https://restful-booker.herokuapp.com/auth [200 OK, 767B, 216ms]
+  √  no token is issued
+  2. BUG-07: missing credentials should return 400/401, not 200
+
+└ Permission: PUT with no credentials is refused
+  PUT https://restful-booker.herokuapp.com/booking/494 [403 Forbidden, 747B, 217ms]
+  √  request is refused (403 today; 401 would be standard)
+
+└ Permission: PUT with a made-up token is refused
+  PUT https://restful-booker.herokuapp.com/booking/494 [403 Forbidden, 751B, 217ms]
+  √  request is refused
+
+└ Permission: valid token sent as Bearer (wrong place) is refused
+  PUT https://restful-booker.herokuapp.com/booking/494 [403 Forbidden, 751B, 221ms]
+  √  only Cookie token or Basic auth are accepted
+
+└ Permission: DELETE with no credentials is refused
+  DELETE https://restful-booker.herokuapp.com/booking/494 [403 Forbidden, 751B, 216ms]
+  √  request is refused
+
+└ Permission: booking unchanged after refused writes
+  GET https://restful-booker.herokuapp.com/booking/494 [200 OK, 929B, 218ms]
+  √  firstname is still Perm
+
+└ Auth: Basic auth header (built from environment) is accepted
+  ┌
+  │ `Using "btoa" is deprecated. Use "require('btoa')" ins
+  │ tead.`
+  └
+  PATCH https://restful-booker.herokuapp.com/booking/494 [200 OK, 943B, 215ms]
+  √  status is 200
+  √  change applied
+
+└ Cleanup: delete the permission-test booking
+  DELETE https://restful-booker.herokuapp.com/booking/494 [201 Created, 751B, 217ms]
+  √  deleted
+
+□ 03 Validation: negative and edge cases
+└ Missing required firstname returns 400
+  POST https://restful-booker.herokuapp.com/booking [500 Internal Server Error, 781B, 221ms]
+  3. BUG-08: missing field should be 400, not 500
+
+└ Checkout before checkin is rejected
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 958B, 220ms]
+  4. BUG-06: reversed dates should be rejected with 400
+
+└ Impossible date 2027-02-30 is rejected
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 958B, 215ms]
+  5. BUG-05: invalid date should be rejected, not rolled over
+  6. BUG-05: stored checkin is not silently changed
+
+└ Text in totalprice is rejected
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 959B, 218ms]
+  7. BUG-06: non-number price should be 400 (today: 200 with null)
+
+└ Decimal totalprice is kept exactly
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 957B, 219ms]
+  √  status is 200
+  8. BUG-06: 99.99 must not be truncated to 99
+
+└ Malformed JSON returns 400
+  POST https://restful-booker.herokuapp.com/booking [400 Bad Request, 760B, 221ms]
+  √  status is 400
+
+└ Unknown booking id returns 404
+  GET https://restful-booker.herokuapp.com/booking/999999999 [404 Not Found, 755B, 218ms]
+  √  status is 404
+
+└ PUT on unknown booking id returns 404
+  PUT https://restful-booker.herokuapp.com/booking/999999999 [405 Method Not Allowed, 779B, 218ms]
+  9. BUG-08: unknown id should be 404, not 405 Method Not Allowed
+
+└ Very long firstname (5000 chars) is limited
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 5.96kB, 217ms]
+ 10. long names are rejected with 400 (no limit today)
+
+□ 04 API vs its own documentation
+└ Setup: booking 10-15 May 2031 for filter tests
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 963B, 218ms]
+  √  setup booking created
+
+└ Doc: checkin filter is ">= checkin" (same day must match)
+  GET https://restful-booker.herokuapp.com/booking?firstname=Filter&lastname=Flow1796479319604&checkin=2031-05-10 [200 OK, 739B, 219ms]
+ 11. DOC-01: booking with checkin = filter date is returned
+
+└ Doc: checkout filter is ">= checkout" (later date must NOT match)
+  GET https://restful-booker.herokuapp.com/booking?firstname=Filter&lastname=Flow1796479319604&checkout=2031-05-20 [200 OK, 758B, 219ms]
+ 12. DOC-02: booking with checkout before the filter date is not returned
+
+└ Doc: checkout filter is ">= checkout" (earlier date must match)
+  GET https://restful-booker.herokuapp.com/booking?firstname=Filter&lastname=Flow1796479319604&checkout=2031-05-14 [200 OK, 739B, 220ms]
+ 13. DOC-02: booking with checkout after the filter date is returned
+
+└ Doc: PATCH example sent as PUT (as printed in the docs)
+  PUT https://restful-booker.herokuapp.com/booking/544 [400 Bad Request, 760B, 220ms]
+ 14. DOC-03: the documented partial-update example should succeed
+
+└ Doc: Accept application/x-www-form-urlencoded returns URL-encoded body
+  GET https://restful-booker.herokuapp.com/booking/544 [200 OK, 772B, 217ms]
+ 15. DOC-04: body is URL-encoded booking data, not an error
+ 16. DOC-04: Content-Type is URL-encoded
+
+└ Doc: Accept application/xml returns XML
+  GET https://restful-booker.herokuapp.com/booking/544 [200 OK, 1.1kB, 218ms]
+  √  status is 200
+  √  body is XML
+
+└ Doc: XML request body (Content-Type text/xml) creates a booking
+  POST https://restful-booker.herokuapp.com/booking [200 OK, 956B, 685ms]
+  √  status is 200
+  √  firstname parsed from XML
+
+└ Cleanup: delete the filter-test booking
+  DELETE https://restful-booker.herokuapp.com/booking/544 [201 Created, 743B, 217ms]
+  √  deleted
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  37 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  37 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                  10 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  72 │                 16 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 12.3s                                          │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 8.47kB (approx)                               │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 244ms [min: 215ms, max: 728ms, s.d.: 110ms] │
+└────────────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                                                            
+                                                                                                                                        
+ 01.  AssertionError  BUG-07: wrong credentials should return 401, not 200                                                              
+                      expected response to have status code 401 but got 200                                                             
+                      at assertion:1 in test-script                                                                                     
+                      inside "02 Authentication and permissions / Auth: wrong password gives no token"                                  
+                                                                                                                                        
+ 02.  AssertionError  BUG-07: missing credentials should return 400/401, not 200                                                        
+                      expected 200 to be one of [ 400, 401 ]                                                                            
+                      at assertion:1 in test-script                                                                                     
+                      inside "02 Authentication and permissions / Auth: empty body gives no token"                                      
+                                                                                                                                        
+ 03.  AssertionError  BUG-08: missing field should be 400, not 500                                                                      
+                      expected response to have status code 400 but got 500                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Missing required firstname returns 400"                          
+                                                                                                                                        
+ 04.  AssertionError  BUG-06: reversed dates should be rejected with 400                                                                
+                      expected response to have status code 400 but got 200                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Checkout before checkin is rejected"                             
+                                                                                                                                        
+ 05.  AssertionError  BUG-05: invalid date should be rejected, not rolled over                                                          
+                      expected response to have status code 400 but got 200                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Impossible date 2027-02-30 is rejected"                          
+                                                                                                                                        
+ 06.  AssertionError  BUG-05: stored checkin is not silently changed                                                                    
+                      expected '2027-03-02' to deeply equal '2027-02-30'                                                                
+                      at assertion:1 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Impossible date 2027-02-30 is rejected"                          
+                                                                                                                                        
+ 07.  AssertionError  BUG-06: non-number price should be 400 (today: 200 with null)                                                     
+                      expected response to have status code 400 but got 200                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Text in totalprice is rejected"                                  
+                                                                                                                                        
+ 08.  AssertionError  BUG-06: 99.99 must not be truncated to 99                                                                         
+                      expected 99 to deeply equal 99.99                                                                                 
+                      at assertion:1 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Decimal totalprice is kept exactly"                              
+                                                                                                                                        
+ 09.  AssertionError  BUG-08: unknown id should be 404, not 405 Method Not Allowed                                                      
+                      expected response to have status code 404 but got 405                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / PUT on unknown booking id returns 404"                           
+                                                                                                                                        
+ 10.  AssertionError  long names are rejected with 400 (no limit today)                                                                 
+                      expected response to have status code 400 but got 200                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "03 Validation: negative and edge cases / Very long firstname (5000 chars) is limited"                     
+                                                                                                                                        
+ 11.  AssertionError  DOC-01: booking with checkin = filter date is returned                                                            
+                      expected [] to include 544                                                                                        
+                      at assertion:0 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: checkin filter is ">= checkin" (same day must match)"              
+                                                                                                                                        
+ 12.  AssertionError  DOC-02: booking with checkout before the filter date is not returned                                              
+                      expected [ 544 ] to not include 544                                                                               
+                      at assertion:0 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: checkout filter is ">= checkout" (later date must NOT match)"      
+                                                                                                                                        
+ 13.  AssertionError  DOC-02: booking with checkout after the filter date is returned                                                   
+                      expected [] to include 544                                                                                        
+                      at assertion:0 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: checkout filter is ">= checkout" (earlier date must match)"        
+                                                                                                                                        
+ 14.  AssertionError  DOC-03: the documented partial-update example should succeed                                                      
+                      expected response to have status code 200 but got 400                                                             
+                      at assertion:0 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: PATCH example sent as PUT (as printed in the docs)"                
+                                                                                                                                        
+ 15.  AssertionError  DOC-04: body is URL-encoded booking data, not an error                                                            
+                      expected 'formurlencoded is not a function' to match /firstname=/                                                 
+                      at assertion:0 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: Accept application/x-www-form-urlencoded returns URL-encoded body" 
+                                                                                                                                        
+ 16.  AssertionError  DOC-04: Content-Type is URL-encoded                                                                               
+                      expected 'text/html; charset=utf-8' to include 'x-www-form-urlencoded'                                            
+                      at assertion:1 in test-script                                                                                     
+                      inside "04 API vs its own documentation / Doc: Accept application/x-www-form-urlencoded returns URL-encoded body" 

@@ -1,0 +1,28 @@
+# ADM-07 Public room 4 after price change
+Time: 2026-12-05 19:17:05 IST   Response time: 235 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/ui-api/room/4
+Content-Type: application/json
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653802f49df1301-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:05 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=g0q3PzAvIJmIzuud7zDMn4OWyqK9YKXR4X%2Baih3YrQiHe1pgTJtEwJ5TLg%2BoPnYWA%2BueKSbBtjYWI1PB7Y25gq4eO97I%2BxbSe0VerFhmGM5M0ohZfPJqvIWLgrH4AdH5s%2BQc85ZZKvg6tUTGyH%2BNXq3zIC9qIZniww%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: 2yQb3FPpQbWlJgwOvEOTxA
+
+{"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":95,"roomid":4,"type":"Family"}

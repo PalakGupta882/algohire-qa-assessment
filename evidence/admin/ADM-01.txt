@@ -1,0 +1,29 @@
+# ADM-01 Admin creates room Q3879 (Family, £120)
+Time: 2026-12-05 19:17:03 IST   Response time: 548 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/api/room
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+{"roomName":"Q3879","type":"Family","accessible":true,"description":"Made-up room for QA state checks","image":"/images/room2.jpg","roomPrice":120,"features":["WiFi","TV"]}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65380268a85feb8-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:04 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=5Cn%2F3RmQObzs%2BQgw1Qy7x3CENQJezJscWTHtJYfIhrtR%2Ff06CQJbxCOqhSsdGeQD9CVJsYdoOMv8UCrUouQ2wbInYzHa5ZlEVurpN%2FvjTNzOe4vmBpOaffQmdoDgEij3BOOscI6bjJhO%2FWbpfpVZWZSwKsWKrHiS5A%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: p8993wkeS_GpWYjks_GTAg
+
+{"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":120,"roomid":4,"type":"Family"}

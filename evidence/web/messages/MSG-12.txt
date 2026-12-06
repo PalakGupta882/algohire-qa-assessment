@@ -1,0 +1,29 @@
+# MSG-12 Name 255 chars
+Time: 2026-12-05 19:06:12 IST   Response time: 1552 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN","email":"testa.probington@example.com","phone":"01234567890","subject":"Booking enquiry","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65370469855b698-MRS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:36:13 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=LkxjLt3f7htid%2Fb7u1j0UTJhkJ0vKLBU3S3LzREWxBsDIhlvaWF2xGohNxbyVHLtlD2Fru4HM%2BmdOX%2BKiJPmOA%2BHOsdUqI6zZPOBWoaYVnvy7nACGVaUb%2FDe6KQJtoQqiJbymGfmFzS%2BZXHsfA%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: g-Y1pnDDTRyxgZRlss7a6g
+
+{"success":true}

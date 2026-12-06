@@ -1,0 +1,28 @@
+# CMP-03 Checkout before checkin
+Time: 2026-12-05 19:03:50 IST   Response time: 201 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":2,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2027-08-05","checkout":"2027-08-03"},"email":"testa.probington@example.com","phone":"01234567890"}
+
+--- RESPONSE ---
+HTTP 409 Conflict
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536cc63c118b7c-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:33:50 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sIBxqRZ%2Fp2lwodGVN9gzYfyx4%2Be93wI4DkKVQIyO8TaHfutG7lW2qy9rWcxK6f4ui5EQ8xlf%2FSKplrC%2BphTHUf6WaJZigvYGi1Kf%2BCW6IRi4F7MY9gOBorFYVHJorNbnfDP%2FjS5CLTg4LEQ6owO9Dk%2FrYae0yv2Xsw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: eu4kLdWkRLqLwK5zjUJq2g
+
+{"error":"Failed to create booking"}

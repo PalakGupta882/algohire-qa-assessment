@@ -1,0 +1,27 @@
+# PERM-15 Create a room without login
+Time: 2026-12-05 19:09:58 IST   Response time: 211 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/api/room
+Content-Type: application/json
+Accept: application/json
+
+{"roomName":"999","type":"Single","accessible":false,"description":"probe","image":"/images/room1.jpg","roomPrice":10,"features":[]}
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65375c20c4898ef-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:39:58 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=3caIib0M%2BcWMxsrdOPmthcR7xK6zne7sQW5EpqSO%2FOkh%2FVrDyZK2N3dSlzC0UpCG%2BpxkSOinTU24A8X2CvRktOI7BwjsO1gGuqsHn1iwLwLBafVRsh76vMs94%2Bj8Kop4hq8dKNwAvnk14D6N40wH26bPYjxrH98wjQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: OcTuXElSTH6-VFJ1m3z_FQ
+
+

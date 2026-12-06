@@ -1,0 +1,27 @@
+# PERM-11 Read one message (email + phone) without login
+Time: 2026-12-05 19:09:41 IST   Response time: 333 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/message/2
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6537559ec7afa5f-SIN
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:41 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4xYXF3XXxuZUyy0QjDtnPkAG%2B2J%2BnMQ1YHG0j%2FpAFIR65oG%2FhaAxvqIT1gQSh3mbVGygIpG8dTtXiS7m33brmqwxbb2K90lmCndj7ByHmKn8f7z7kIHYbYMAxuinTTHkS0LthybY3A%2BEMOVk8A%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: sin1.hs0s
+x-railway-edge: sin1
+x-railway-request-id: _sQzOo2WTIKSkFjT5nX1uw
+
+{"description":"Made-up message to check who can read it back.","email":"privacy.probe@example.com","messageid":2,"name":"Privacy Probe","phone":"01234567899","subject":"Privacy check"}

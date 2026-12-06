@@ -1,0 +1,27 @@
+# WEB-API-03 GET /api/room?checkin=2026-12-05&checkout=2026-12-06
+Time: 2026-12-05 19:00:44 IST   Response time: 631 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/room?checkin=2026-12-05&checkout=2026-12-06
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653683cb9137aa3-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:30:44 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xK0AqHUgSpkEDtrRLbbJpPJtTU%2FwM16fpl5Gjp59cGpdcaRNcXq4%2BLMQ%2FalhgWPHQtOJUP4q0qhAgXOHp6DLMZ2kC8NRtO%2FGhQToTu8%2BMcKMtA%2FSOpXFAEDFooELI6DwKpe%2FZdif3%2Bkt%2FFfRtz5dtAa34d8KTBXF%2BA%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: bhSSO-bpSjS0ONtd8Hk9cQ
+
+{"rooms":[{"accessible":true,"description":"Vestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl. ","features":["TV","Radio","Safe"],"image":"/images/room2.jpg","roomName":"102","roomPrice":150,"roomid":2,"type":"Double"},{"accessible":true,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8473","roomPrice":137,"roomid":4,"type":"Single"},{"accessible":false,"description":"Please enter a description for this room","features":[],"image":"https://www.mwtestconsultancy.co.uk/img/room1.jpg","roomName":"8483","roomPrice":137,"roomid":5,"type":"Single"}]}

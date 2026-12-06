@@ -1,0 +1,22 @@
+{
+  "name": "algohire-qa-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA take-home: Restful-booker platform + Restful-booker API + SQL data audit",
+  "scripts": {
+    "api:chained": "node tools/run-newman.js --chained",
+    "api:newman": "node tools/run-newman.js",
+    "api:probes": "node tools/api-probes.js",
+    "api:collection": "node tools/build-collection.js",
+    "sql": "node tools/run-sql.mjs",
+    "cases": "node tools/build-test-cases.js",
+    "report": "node tools/build-report.js",
+    "e2e": "cd automation && npx playwright test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "exceljs": "^4.4.0",
+    "marked": "^18.4.0",
+    "newman": "^6.2.3"
+  }
+}

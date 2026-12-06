@@ -1,0 +1,48 @@
+# BUG-01 automated reproduction (SHOW_BUG=1 npx playwright test -g TC-I01)
+Run at: 2026-12-05 19:21:43 IST, Windows 11, Microsoft Edge (Playwright channel msedge)
+
+
+Running 1 test using 1 worker
+
+  x  1 tests\booking.spec.js:86:3 › Availability: UI and API agree › TC-I01 Check Availability shows every room the API says is free (13.4s)
+
+
+  1) tests\booking.spec.js:86:3 › Availability: UI and API agree › TC-I01 Check Availability shows every room the API says is free 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('link', { name: 'Book now', exact: true })
+    Expected: 5
+    Received: 3
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 10000ms
+      - waiting for getByRole('link', { name: 'Book now', exact: true })
+        23 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      109 |
+      110 |     const shown = page.getByRole('link', { name: 'Book now', exact: true });
+    > 111 |     await expect(shown).toHaveCount(apiRooms.length);
+          |                         ^
+      112 |   });
+      113 | });
+      114 |
+        at C:\Users\palak\algohire-qa-assessment\automation\tests\booking.spec.js:111:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\booking-Availability-UI-an-eb351-y-room-the-API-says-is-free\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\booking-Availability-UI-an-eb351-y-room-the-API-says-is-free\error-context.md
+
+    Error Context: test-results\booking-Availability-UI-an-eb351-y-room-the-API-says-is-free\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\booking-Availability-UI-an-eb351-y-room-the-API-says-is-free\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\booking-Availability-UI-an-eb351-y-room-the-API-says-is-free\trace.zip
+

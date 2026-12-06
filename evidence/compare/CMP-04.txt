@@ -1,0 +1,28 @@
+# CMP-04 Dates in the past (2020)
+Time: 2026-12-05 19:03:50 IST   Response time: 246 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":2,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2020-01-10","checkout":"2020-01-12"},"email":"testa.probington@example.com","phone":"01234567890"}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536cc79a546632-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:33:50 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hpgfQU0Uq7dzxXJlqJZJHbrtOvt3x7i3Ry5tDaMe8K2CsugNSkl3gvgU5F6GRGgNDoz%2BJF%2FyAXOG%2F%2F0KjUneA7AtFKD3ObDuq9zF%2FsRtBMUsOfLCXZ6w%2BCgV5SknPkM%2BpPCgC4qF5xxBS5xQcjTrJhPuCp3tNLceYQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: JrTmA9F0T5qM2duY8Hk9cQ
+
+{"bookingdates":{"checkin":"2020-01-10","checkout":"2020-01-12"},"bookingid":5,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":2}

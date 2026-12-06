@@ -1,0 +1,28 @@
+# MSG-05 Phone 10 digits (below min 11)
+Time: 2026-12-05 19:05:31 IST   Response time: 221 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Testa Probington","email":"testa.probington@example.com","phone":"0123456789","subject":"Booking enquiry","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536f3aed6d8e3d-MRS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:35:31 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WisFoEnifjTIjjs81Aa62gq07ZAUplgC%2Fa%2B6LXAOeiNVdvRa3MlArD%2BnFjbkED0IjU3%2Foj9LV%2FSSt8KRq%2F%2FxArJN775HJd8p%2BADHXhsEu21l6EI1fCaz6o6yW7LH7INyW%2FIS7Jqq%2FM2skvj6nKT7KrMJqdT4c8CGzQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: yhj3036nTd6IqPwO5nX1uw
+
+["Phone must be between 11 and 21 characters."]

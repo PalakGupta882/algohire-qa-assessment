@@ -1,0 +1,39 @@
+# BUG-13 Accessibility scan of https://automationintesting.online/ (DOM checks, WCAG 2.2 level A)
+Time: 2026-12-05 19:24:12 IST
+Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+
+Page title: Restful-booker-platform demo | lang: en
+
+Room card images (WCAG 1.1.1 text alternatives):
+card "Single" -> image alt "Single Room"
+card "Double" -> image alt "Single Room"
+card "Suite" -> image alt "Single Room"
+
+Form fields with no programmatic label (WCAG 1.3.1 / 4.1.2):
+input (visible label nearby, not linked: "Check In")
+input (visible label nearby, not linked: "Check Out")
+textarea#description (visible label nearby, not linked: "Message")
+
+Links/buttons with no accessible name (WCAG 2.4.4 / 4.1.2):
+button class="navbar-toggler" (icon navbar-toggler-icon)
+a class="btn btn-sm btn-outline-light rounded-circle" (icon bi bi-facebook)
+a class="btn btn-sm btn-outline-light rounded-circle" (icon bi bi-instagram)
+a class="btn btn-sm btn-outline-light rounded-circle" (icon bi bi-twitter)
+
+Heading order (WCAG 1.3.1; H1 jumps to H3):
+H1 Welcome to Shady Meadows B&B
+H3 Check Availability & Book Your Stay
+H2 Our Rooms
+H5 Single
+H5 Double
+H5 Suite
+H2 Our Location
+H3 Contact Information
+H5 Address
+H5 Phone
+H5 Email
+H4 Getting Here
+H3 Send Us a Message
+H5 Shady Meadows B&B
+H5 Contact Us
+H5 Quick Links

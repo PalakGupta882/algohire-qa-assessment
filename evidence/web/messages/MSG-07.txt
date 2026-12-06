@@ -1,0 +1,29 @@
+# MSG-07 Phone of letters, 11 chars
+Time: 2026-12-05 19:05:31 IST   Response time: 224 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Testa Probington","email":"testa.probington@example.com","phone":"abcdefghijk","subject":"Booking enquiry","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536f3d9ec18e3d-MRS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:35:31 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=znpq%2F6nynQiRQCfQ2q20AzwHBCu0brnmy2hNV5lo8yks8NK4Wv7t3skydmvgg4QJuEp27%2FAI6g2xENKrzq1pZB3HryjRii7F76Nfr5u2f9RrqnfzOuGA0kCRT7gZnYP3eGY%2FcmoStcO3B5%2BR%2FkgggdFSn0hrwwrAjA%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: R_NPROSFTjCjFdCRw9P4nw
+
+{"success":true}

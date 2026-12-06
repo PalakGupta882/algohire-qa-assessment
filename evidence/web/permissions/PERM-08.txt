@@ -1,0 +1,27 @@
+# PERM-08 GET /api/message/1
+Time: 2026-12-05 19:09:39 IST   Response time: 689 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/message/1
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653754c5b6061f9-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:39 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ysFATDvSEYagY4by7Px45qPSm9UXIiYwJzsIuT%2Bzqbe%2FB8LxFR1YL9zWnymgco3x%2BZrUybYOw9G5To8G8qA5wgrxxuU9eJJDSDCPemcH0UJqYQEtbBCcS7XWEQ35JvGN75jFHOLwqqorSHfOzgG8t6ClfEgnmTAnjw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: x7R-_e8JSv6vyuBHss7a6g
+
+{"description":"I would like to book a room at your place","email":"james@email.com","messageid":1,"name":"James Dean","phone":"01402 619211","subject":"Booking enquiry"}

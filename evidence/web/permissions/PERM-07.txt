@@ -1,0 +1,26 @@
+# PERM-07 Admin login with wrong password
+Time: 2026-12-05 19:09:28 IST   Response time: 874 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/api/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"<redacted>"}
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65375096dec0be9-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:39:29 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=C3ga4Hl4HEr19WnyJ1HvaCo7b88uPvvgsQ1lC19xLLhQg%2FCf%2FWpKLS5AX%2BiwGM009583qTnddFaBrxlpHkAZw0GhdfORLn23awE5XUWO%2FSjEukEHTD2TJeuw7HGklBIg5W7Tj7CeAk2mvV7SmDaNq10McDlj%2FzBA2Q%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: Im4XVH4wQ6moVBSG21mRUA
+
+

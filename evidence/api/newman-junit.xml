@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Restful-booker: QA assessment" tests="37" time="9.059">
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 1. Health check (ping)" id="c70c7599-8c52-4953-9bf6-4c84c512d452" timestamp="2026-12-05T14:01:58.740Z" tests="3" failures="0" errors="0" time="0.728">
+    <testcase name="status is 201 (as the docs show)" time="0.728" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone1HealthCheckPing"/>
+    <testcase name="body says Created" time="0.728" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone1HealthCheckPing"/>
+    <testcase name="responds in under 3000 ms" time="0.728" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone1HealthCheckPing"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 2. Create token (credentials from environment)" id="78297379-c5e1-4bb3-9766-fe0153e9162d" timestamp="2026-12-05T14:01:58.740Z" tests="5" failures="0" errors="0" time="0.221">
+    <testcase name="status is 200" time="0.221" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone2CreateTokenCredentialsFromEnvironment"/>
+    <testcase name="Content-Type is JSON" time="0.221" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone2CreateTokenCredentialsFromEnvironment"/>
+    <testcase name="token is a non-empty string" time="0.221" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone2CreateTokenCredentialsFromEnvironment"/>
+    <testcase name="no failure reason in body" time="0.221" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone2CreateTokenCredentialsFromEnvironment"/>
+    <testcase name="responds in under 3000 ms" time="0.221" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone2CreateTokenCredentialsFromEnvironment"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 3. Create booking" id="a239a92b-ac08-4f4f-b359-6573df517093" timestamp="2026-12-05T14:01:58.740Z" tests="5" failures="0" errors="0" time="0.216">
+    <testcase name="status is 200" time="0.216" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone3CreateBooking"/>
+    <testcase name="Content-Type is JSON" time="0.216" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone3CreateBooking"/>
+    <testcase name="bookingid is a positive number" time="0.216" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone3CreateBooking"/>
+    <testcase name="booking echoes what was sent" time="0.216" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone3CreateBooking"/>
+    <testcase name="responds in under 3000 ms" time="0.216" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone3CreateBooking"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 4. Read booking back" id="d4990762-6e6a-43bb-b010-c2e3be2da93f" timestamp="2026-12-05T14:01:58.740Z" tests="4" failures="0" errors="0" time="0.217">
+    <testcase name="status is 200" time="0.217" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone4ReadBookingBack"/>
+    <testcase name="Content-Type is JSON" time="0.217" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone4ReadBookingBack"/>
+    <testcase name="stored guest and dates match the created booking" time="0.217" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone4ReadBookingBack"/>
+    <testcase name="responds in under 3000 ms" time="0.217" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone4ReadBookingBack"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 5. Search by guest name finds it" id="12a2a7d8-534b-4e14-9429-9b9e3ffd524a" timestamp="2026-12-05T14:01:58.740Z" tests="4" failures="0" errors="0" time="0.225">
+    <testcase name="status is 200" time="0.225" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone5SearchByGuestNameFindsIt"/>
+    <testcase name="Content-Type is JSON" time="0.225" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone5SearchByGuestNameFindsIt"/>
+    <testcase name="result contains the new booking id" time="0.225" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone5SearchByGuestNameFindsIt"/>
+    <testcase name="responds in under 3000 ms" time="0.225" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone5SearchByGuestNameFindsIt"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 6. Update booking (PUT, token in Cookie)" id="ba79cc7e-13b5-4cac-a381-c6fed3c12d86" timestamp="2026-12-05T14:01:58.740Z" tests="4" failures="0" errors="0" time="0.218">
+    <testcase name="status is 200" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone6UpdateBookingPutTokenInCookie"/>
+    <testcase name="Content-Type is JSON" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone6UpdateBookingPutTokenInCookie"/>
+    <testcase name="all updated fields are returned" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone6UpdateBookingPutTokenInCookie"/>
+    <testcase name="responds in under 3000 ms" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone6UpdateBookingPutTokenInCookie"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 7. Partial update (PATCH) changes only what is sent" id="130053e4-a3d6-49f1-9b80-2ce670b3f545" timestamp="2026-12-05T14:01:58.740Z" tests="5" failures="0" errors="0" time="0.218">
+    <testcase name="status is 200" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone7PartialUpdatePatchChangesOnlyWhatIsSent"/>
+    <testcase name="Content-Type is JSON" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone7PartialUpdatePatchChangesOnlyWhatIsSent"/>
+    <testcase name="sent fields changed" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone7PartialUpdatePatchChangesOnlyWhatIsSent"/>
+    <testcase name="fields not sent are kept from the PUT" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone7PartialUpdatePatchChangesOnlyWhatIsSent"/>
+    <testcase name="responds in under 3000 ms" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone7PartialUpdatePatchChangesOnlyWhatIsSent"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 8. Delete booking (token in Cookie)" id="647286db-6e03-4032-9291-46e8cd9b1c14" timestamp="2026-12-05T14:01:58.740Z" tests="3" failures="0" errors="0" time="0.219">
+    <testcase name="status is 201 (as the docs show; REST would use 200/204)" time="0.219" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone8DeleteBookingTokenInCookie"/>
+    <testcase name="body says Created" time="0.219" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone8DeleteBookingTokenInCookie"/>
+    <testcase name="responds in under 3000 ms" time="0.219" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone8DeleteBookingTokenInCookie"/>
+  </testsuite>
+  <testsuite name="01 Chained flow: token > create > read > search > update > patch > delete > gone / 9. Deleted booking is gone" id="351788a7-6a1a-4410-9502-ce72598fcf48" timestamp="2026-12-05T14:01:58.740Z" tests="3" failures="0" errors="0" time="0.218">
+    <testcase name="status is 404" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone9DeletedBookingIsGone"/>
+    <testcase name="body says Not Found" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone9DeletedBookingIsGone"/>
+    <testcase name="responds in under 3000 ms" time="0.218" classname="01ChainedFlowTokenCreateReadSearchUpdatePatchDeleteGone9DeletedBookingIsGone"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Setup: booking to attack" id="6a20c34b-e7be-461b-b850-54d66aa04811" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.222">
+    <testcase name="setup booking created" time="0.222" classname="02AuthenticationAndPermissionsSetupBookingToAttack"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Auth: wrong password gives no token" id="4832c342-2e8d-40b2-9256-8ef1dded41d6" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="1" errors="0" time="0.220">
+    <testcase name="no token is issued" time="0.220" classname="02AuthenticationAndPermissionsAuthWrongPasswordGivesNoToken"/>
+    <testcase name="BUG-07: wrong credentials should return 401, not 200" time="0.220" classname="02AuthenticationAndPermissionsAuthWrongPasswordGivesNoToken">
+      <failure type="AssertionFailure" message="expected response to have status code 401 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 02 Authentication and permissions / Auth: wrong password gives no token.]]>
+        <![CDATA[Test description: BUG-07: wrong credentials should return 401, not 200.]]>
+        <![CDATA[Error message: expected response to have status code 401 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 401 but got 200
+   at Object.eval sandbox-script.js:2:11).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Auth: empty body gives no token" id="ffd4d7b4-dfc8-4cdf-bb38-efab6020df23" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="1" errors="0" time="0.216">
+    <testcase name="no token is issued" time="0.216" classname="02AuthenticationAndPermissionsAuthEmptyBodyGivesNoToken"/>
+    <testcase name="BUG-07: missing credentials should return 400/401, not 200" time="0.216" classname="02AuthenticationAndPermissionsAuthEmptyBodyGivesNoToken">
+      <failure type="AssertionFailure" message="expected 200 to be one of [ 400, 401 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 02 Authentication and permissions / Auth: empty body gives no token.]]>
+        <![CDATA[Test description: BUG-07: missing credentials should return 400/401, not 200.]]>
+        <![CDATA[Error message: expected 200 to be one of [ 400, 401 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to be one of [ 400, 401 ]
+   at Object.eval sandbox-script.js:2:12).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Permission: PUT with no credentials is refused" id="fb23a7ef-ecef-42fb-acfd-9542ae8f0d7b" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.217">
+    <testcase name="request is refused (403 today; 401 would be standard)" time="0.217" classname="02AuthenticationAndPermissionsPermissionPutWithNoCredentialsIsRefused"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Permission: PUT with a made-up token is refused" id="f3197e8e-968e-4081-8685-a7ccbf2c52dd" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.217">
+    <testcase name="request is refused" time="0.217" classname="02AuthenticationAndPermissionsPermissionPutWithAMadeUpTokenIsRefused"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Permission: valid token sent as Bearer (wrong place) is refused" id="e198fa9a-d31c-4d77-9ef7-addd3bc9717b" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.221">
+    <testcase name="only Cookie token or Basic auth are accepted" time="0.221" classname="02AuthenticationAndPermissionsPermissionValidTokenSentAsBearerWrongPlaceIsRefused"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Permission: DELETE with no credentials is refused" id="3ba46830-0f26-4907-b382-01863885d27c" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.216">
+    <testcase name="request is refused" time="0.216" classname="02AuthenticationAndPermissionsPermissionDeleteWithNoCredentialsIsRefused"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Permission: booking unchanged after refused writes" id="167d4f8e-dd0d-4912-9b6e-70c77b234c86" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.218">
+    <testcase name="firstname is still Perm" time="0.218" classname="02AuthenticationAndPermissionsPermissionBookingUnchangedAfterRefusedWrites"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Auth: Basic auth header (built from environment) is accepted" id="ddcc4794-adc3-4eda-a344-5a2d879eaa10" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="0" errors="0" time="0.215">
+    <testcase name="status is 200" time="0.215" classname="02AuthenticationAndPermissionsAuthBasicAuthHeaderBuiltFromEnvironmentIsAccepted"/>
+    <testcase name="change applied" time="0.215" classname="02AuthenticationAndPermissionsAuthBasicAuthHeaderBuiltFromEnvironmentIsAccepted"/>
+  </testsuite>
+  <testsuite name="02 Authentication and permissions / Cleanup: delete the permission-test booking" id="0c6b68e7-6999-470b-8dd4-eb7a66829719" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.217">
+    <testcase name="deleted" time="0.217" classname="02AuthenticationAndPermissionsCleanupDeleteThePermissionTestBooking"/>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Missing required firstname returns 400" id="eff8e066-66e9-48c3-b632-d0508550e085" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.221">
+    <testcase name="BUG-08: missing field should be 400, not 500" time="0.221" classname="03ValidationNegativeAndEdgeCasesMissingRequiredFirstnameReturns400">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Missing required firstname returns 400.]]>
+        <![CDATA[Test description: BUG-08: missing field should be 400, not 500.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 500
+   at Object.eval sandbox-script.js:1:20).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Checkout before checkin is rejected" id="9fc22e02-32a7-4b35-90da-6bc37256cc90" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.220">
+    <testcase name="BUG-06: reversed dates should be rejected with 400" time="0.220" classname="03ValidationNegativeAndEdgeCasesCheckoutBeforeCheckinIsRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Checkout before checkin is rejected.]]>
+        <![CDATA[Test description: BUG-06: reversed dates should be rejected with 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:21).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Impossible date 2027-02-30 is rejected" id="dee435e2-c250-49c5-b634-186a9d07bf75" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="2" errors="0" time="0.215">
+    <testcase name="BUG-05: invalid date should be rejected, not rolled over" time="0.215" classname="03ValidationNegativeAndEdgeCasesImpossibleDate20270230IsRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Impossible date 2027-02-30 is rejected.]]>
+        <![CDATA[Test description: BUG-05: invalid date should be rejected, not rolled over.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:22).]]>
+      </failure>
+    </testcase>
+    <testcase name="BUG-05: stored checkin is not silently changed" time="0.215" classname="03ValidationNegativeAndEdgeCasesImpossibleDate20270230IsRejected">
+      <failure type="AssertionFailure" message="expected '2027-03-02' to deeply equal '2027-02-30'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Impossible date 2027-02-30 is rejected.]]>
+        <![CDATA[Test description: BUG-05: stored checkin is not silently changed.]]>
+        <![CDATA[Error message: expected '2027-03-02' to deeply equal '2027-02-30'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '2027-03-02' to deeply equal '2027-02-30'
+   at Object.eval sandbox-script.js:2:22).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Text in totalprice is rejected" id="dddd47b6-3552-4d5a-9c85-515561329bf3" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.218">
+    <testcase name="BUG-06: non-number price should be 400 (today: 200 with null)" time="0.218" classname="03ValidationNegativeAndEdgeCasesTextInTotalpriceIsRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Text in totalprice is rejected.]]>
+        <![CDATA[Test description: BUG-06: non-number price should be 400 (today: 200 with null).]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:23).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Decimal totalprice is kept exactly" id="4878fa6c-53b3-4f16-bc38-5be7c4ef1c78" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="1" errors="0" time="0.219">
+    <testcase name="status is 200" time="0.219" classname="03ValidationNegativeAndEdgeCasesDecimalTotalpriceIsKeptExactly"/>
+    <testcase name="BUG-06: 99.99 must not be truncated to 99" time="0.219" classname="03ValidationNegativeAndEdgeCasesDecimalTotalpriceIsKeptExactly">
+      <failure type="AssertionFailure" message="expected 99 to deeply equal 99.99">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Decimal totalprice is kept exactly.]]>
+        <![CDATA[Test description: BUG-06: 99.99 must not be truncated to 99.]]>
+        <![CDATA[Error message: expected 99 to deeply equal 99.99.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 99 to deeply equal 99.99
+   at Object.eval sandbox-script.js:2:24).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Malformed JSON returns 400" id="5fd7174e-b144-4722-8818-7c47631b8ca7" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.221">
+    <testcase name="status is 400" time="0.221" classname="03ValidationNegativeAndEdgeCasesMalformedJsonReturns400"/>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Unknown booking id returns 404" id="474c71c4-fe7d-4158-a306-a5d40ce17b88" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.218">
+    <testcase name="status is 404" time="0.218" classname="03ValidationNegativeAndEdgeCasesUnknownBookingIdReturns404"/>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / PUT on unknown booking id returns 404" id="317d19f5-3ec1-4440-93e9-4df02aa6eab0" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.218">
+    <testcase name="BUG-08: unknown id should be 404, not 405 Method Not Allowed" time="0.218" classname="03ValidationNegativeAndEdgeCasesPutOnUnknownBookingIdReturns404">
+      <failure type="AssertionFailure" message="expected response to have status code 404 but got 405">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / PUT on unknown booking id returns 404.]]>
+        <![CDATA[Test description: BUG-08: unknown id should be 404, not 405 Method Not Allowed.]]>
+        <![CDATA[Error message: expected response to have status code 404 but got 405.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 404 but got 405
+   at Object.eval sandbox-script.js:1:27).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03 Validation: negative and edge cases / Very long firstname (5000 chars) is limited" id="45a98b22-3fc9-4456-9f39-9e6ff70fa4bb" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.217">
+    <testcase name="long names are rejected with 400 (no limit today)" time="0.217" classname="03ValidationNegativeAndEdgeCasesVeryLongFirstname5000CharsIsLimited">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 03 Validation: negative and edge cases / Very long firstname (5000 chars) is limited.]]>
+        <![CDATA[Test description: long names are rejected with 400 (no limit today).]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:28).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Setup: booking 10-15 May 2031 for filter tests" id="bfcdf0f6-f909-46bf-9223-53ed9c36a23e" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.218">
+    <testcase name="setup booking created" time="0.218" classname="04ApiVsItsOwnDocumentationSetupBooking1015May2031ForFilterTests"/>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: checkin filter is &quot;>= checkin&quot; (same day must match)" id="968530ab-1838-4e68-b643-dc09f99d2392" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.219">
+    <testcase name="DOC-01: booking with checkin = filter date is returned" time="0.219" classname="04ApiVsItsOwnDocumentationDocCheckinFilterIsQuotCheckinQuotSameDayMustMatch">
+      <failure type="AssertionFailure" message="expected [] to include 544">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: checkin filter is ">= checkin" (same day must match).]]>
+        <![CDATA[Test description: DOC-01: booking with checkin = filter date is returned.]]>
+        <![CDATA[Error message: expected [] to include 544.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [] to include 544
+   at Object.eval sandbox-script.js:1:30).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: checkout filter is &quot;>= checkout&quot; (later date must NOT match)" id="4b040e38-7e0d-49ac-8340-327043491bef" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.219">
+    <testcase name="DOC-02: booking with checkout before the filter date is not returned" time="0.219" classname="04ApiVsItsOwnDocumentationDocCheckoutFilterIsQuotCheckoutQuotLaterDateMustNotMatch">
+      <failure type="AssertionFailure" message="expected [ 544 ] to not include 544">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: checkout filter is ">= checkout" (later date must NOT match).]]>
+        <![CDATA[Test description: DOC-02: booking with checkout before the filter date is not returned.]]>
+        <![CDATA[Error message: expected [ 544 ] to not include 544.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 544 ] to not include 544
+   at Object.eval sandbox-script.js:1:31).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: checkout filter is &quot;>= checkout&quot; (earlier date must match)" id="7ef5cab5-22ab-40c1-9310-672c783a33cf" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.220">
+    <testcase name="DOC-02: booking with checkout after the filter date is returned" time="0.220" classname="04ApiVsItsOwnDocumentationDocCheckoutFilterIsQuotCheckoutQuotEarlierDateMustMatch">
+      <failure type="AssertionFailure" message="expected [] to include 544">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: checkout filter is ">= checkout" (earlier date must match).]]>
+        <![CDATA[Test description: DOC-02: booking with checkout after the filter date is returned.]]>
+        <![CDATA[Error message: expected [] to include 544.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [] to include 544
+   at Object.eval sandbox-script.js:1:32).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: PATCH example sent as PUT (as printed in the docs)" id="dcfd78b3-5d85-455a-a6ba-ffbc6942e6cc" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="1" errors="0" time="0.220">
+    <testcase name="DOC-03: the documented partial-update example should succeed" time="0.220" classname="04ApiVsItsOwnDocumentationDocPatchExampleSentAsPutAsPrintedInTheDocs">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: PATCH example sent as PUT (as printed in the docs).]]>
+        <![CDATA[Test description: DOC-03: the documented partial-update example should succeed.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 400
+   at Object.eval sandbox-script.js:1:33).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: Accept application/x-www-form-urlencoded returns URL-encoded body" id="5a087311-990e-4af5-a10a-9f5114580f12" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="2" errors="0" time="0.217">
+    <testcase name="DOC-04: body is URL-encoded booking data, not an error" time="0.217" classname="04ApiVsItsOwnDocumentationDocAcceptApplicationXWwwFormUrlencodedReturnsUrlEncodedBody">
+      <failure type="AssertionFailure" message="expected 'formurlencoded is not a function' to match /firstname=/">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: Accept application/x-www-form-urlencoded returns URL-encoded body.]]>
+        <![CDATA[Test description: DOC-04: body is URL-encoded booking data, not an error.]]>
+        <![CDATA[Error message: expected 'formurlencoded is not a function' to match /firstname=/.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'formurlencoded is not a function' to match /firstname=/
+   at Object.eval sandbox-script.js:1:34).]]>
+      </failure>
+    </testcase>
+    <testcase name="DOC-04: Content-Type is URL-encoded" time="0.217" classname="04ApiVsItsOwnDocumentationDocAcceptApplicationXWwwFormUrlencodedReturnsUrlEncodedBody">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'x-www-form-urlencoded'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2a2ec9e1-6d4f-48b7-8a72-9feff4288aad.]]>
+        <![CDATA[Collection name: Restful-booker: QA assessment.]]>
+        <![CDATA[Request name: 04 API vs its own documentation / Doc: Accept application/x-www-form-urlencoded returns URL-encoded body.]]>
+        <![CDATA[Test description: DOC-04: Content-Type is URL-encoded.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'x-www-form-urlencoded'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'x-www-form-urlencoded'
+   at Object.eval sandbox-script.js:2:34).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: Accept application/xml returns XML" id="8b9fda1e-6b74-4498-aa8a-c5ec7bee50fc" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="0" errors="0" time="0.218">
+    <testcase name="status is 200" time="0.218" classname="04ApiVsItsOwnDocumentationDocAcceptApplicationXmlReturnsXml"/>
+    <testcase name="body is XML" time="0.218" classname="04ApiVsItsOwnDocumentationDocAcceptApplicationXmlReturnsXml"/>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Doc: XML request body (Content-Type text/xml) creates a booking" id="6aa93225-c8d9-48ea-ba96-faaa15589cab" timestamp="2026-12-05T14:01:58.740Z" tests="2" failures="0" errors="0" time="0.685">
+    <testcase name="status is 200" time="0.685" classname="04ApiVsItsOwnDocumentationDocXmlRequestBodyContentTypeTextXmlCreatesABooking"/>
+    <testcase name="firstname parsed from XML" time="0.685" classname="04ApiVsItsOwnDocumentationDocXmlRequestBodyContentTypeTextXmlCreatesABooking"/>
+  </testsuite>
+  <testsuite name="04 API vs its own documentation / Cleanup: delete the filter-test booking" id="be9b83cf-622b-42ee-8dab-25ee352d79c0" timestamp="2026-12-05T14:01:58.740Z" tests="1" failures="0" errors="0" time="0.217">
+    <testcase name="deleted" time="0.217" classname="04ApiVsItsOwnDocumentationCleanupDeleteTheFilterTestBooking"/>
+  </testsuite>
+</testsuites>

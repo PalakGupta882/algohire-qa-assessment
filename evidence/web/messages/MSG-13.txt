@@ -1,0 +1,28 @@
+# MSG-13 Name 256 chars
+Time: 2026-12-05 19:06:14 IST   Response time: 31465 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN","email":"testa.probington@example.com","phone":"01234567890","subject":"Booking enquiry","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 500 Internal Server Error
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65370492ef7b698-MRS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:36:45 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=7pndRfEgvUsOi9zqboVh%2B468QOgRV%2F8OCgsZ3NSIUlQpDsAHjRFIdUqtxwNMUVsq00hD50vZpAoR0gfTUHRUYlbierr8f5Q5SRnp%2BzsdFvXW9Y9C4Da32ssElr%2BFC9m4WLDGYNr%2BCOTNPAOIZw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: EWfRMh1cS5e88S8g8Hk9cQ
+
+{"error":"Failed to create message"}

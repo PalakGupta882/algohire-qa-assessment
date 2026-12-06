@@ -1,0 +1,28 @@
+# CMP-10 Phone made of letters with a valid email
+Time: 2026-12-05 19:04:07 IST   Response time: 592 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":2,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2027-09-20","checkout":"2027-09-22"},"email":"testa.probington@example.com","phone":"abcdefghijk"}
+
+--- RESPONSE ---
+HTTP 201 Created
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536d313bee2908-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:34:07 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wiIczIiRGp%2Bfa1%2FuqovUxfAqgc7q6U029oV29PHqj%2BdOAZbMH9i9acZnPwNG32lTunNEoRnRqbgm%2B0IIg7fAnIxBcvZX4q6i%2BI%2FGLoIn9%2B97tqhNIy%2FQl50F%2FYOR5Ayqkx%2FuUmNxn9QQ8oaxKQht8KkbBOnVBhnmqw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: 5-8nQlwoR1q9oP_IYqdHTg
+
+{"bookingdates":{"checkin":"2027-09-20","checkout":"2027-09-22"},"bookingid":10,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":2}

@@ -1,0 +1,28 @@
+# CMP-07 Phone made of letters, email without @
+Time: 2026-12-05 19:03:51 IST   Response time: 211 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/booking
+Content-Type: application/json
+Accept: application/json
+
+{"roomid":2,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2027-09-01","checkout":"2027-09-03"},"email":"not-an-email","phone":"abcdefghijk"}
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536ccbeaf58b7c-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:33:51 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ovBiQrp2HBSLBUAI%2F%2Bog7bFHjXx6wPAK9q95lUBbOA75oeuGVKE5T%2FUxEM0mBa4VJGBrt3%2Bd8%2BFshDjPuiqPalgL2YDE2L%2BMC%2BHuLBd2WoXHTmB2PYBIs0%2B9izp47%2FKhja02qHpYy0PHutiEqtVdk47QQvEv%2BqWOWQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: 9wXRhl21SKSii48XALIuDA
+
+{"errors":["must be a well-formed email address"]}

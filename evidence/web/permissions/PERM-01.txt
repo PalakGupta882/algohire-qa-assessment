@@ -1,0 +1,27 @@
+# PERM-01 GET /api/message
+Time: 2026-12-05 19:09:20 IST   Response time: 747 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/message
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65374d9ac8d0adc-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:21 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GfJi4J7by5K6hVFuhex8sb3TGxsr0zd8YxGgSuXNGgmPMobplKbZbl%2Fa6IsuTOE1O4D%2FARJOnoK3SIbMhkioIN90D8zWO%2FuaNZZX8T%2BQNaPjE271kpBRqZBDISgJMBnUHalmB5JCjTRxBn%2FYllDnm8puex0%2BYMKCYw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: gtl8KzTzSqOee-fhw9P4nw
+
+{"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"}]}

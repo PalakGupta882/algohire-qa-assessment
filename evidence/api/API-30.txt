@@ -1,0 +1,24 @@
+# API-30 POST depositpaid as text
+Time: 2026-12-05 18:58:48 IST   Response time: 221 ms
+
+--- REQUEST ---
+POST https://restful-booker.herokuapp.com/booking
+Content-Type: application/json
+Accept: application/json
+
+{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":"yes","bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-12"},"additionalneeds":"Breakfast"}
+
+--- RESPONSE ---
+HTTP 200 OK
+content-length: 204
+content-type: application/json; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:48 GMT
+etag: W/"cc-s767g5+FEfRQq1s/f9uwSdZMG3g"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=3fsQbPL0Lc2XV807HPmVpdKz%2F8ienaTn68avXQ%2F93dA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477328"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=3fsQbPL0Lc2XV807HPmVpdKz%2F8ienaTn68avXQ%2F93dA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477328"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+{"bookingid":4124,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-12"},"additionalneeds":"Breakfast"}}

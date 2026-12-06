@@ -1,0 +1,21 @@
+# CMP-00 Booking request captured from the website (DevTools / fetch hook in the page)
+Time: 2026-12-05 19:04 IST   Browser: Microsoft Edge 158.0.4370.45 (Chromium), Windows 11 Home 26300, HP Laptop 15-fd0xxx
+Page: https://automationintesting.online/reservation/1?checkin=2027-06-01&checkout=2027-06-03
+Price summary shown on screen before submit: £100 x 2 nights = £200, Cleaning fee £25, Service fee £15, Total £240
+
+--- 1st click on Reserve Now with empty fields ---
+POST /ui-api/booking
+{"roomid":1,"firstname":"","lastname":"","depositpaid":false,"bookingdates":{"checkin":"2027-06-01","checkout":"2027-06-03"},"email":"","phone":""}
+HTTP 400
+{"errors":["must not be empty","must not be empty","size must be between 11 and 21","size must be between 3 and 18","Firstname should not be blank","size must be between 3 and 30","Lastname should not be blank"]}
+
+--- After filling the form (made-up guest) ---
+POST /ui-api/booking
+{"roomid":1,"firstname":"Testa","lastname":"Probington","depositpaid":false,"bookingdates":{"checkin":"2027-06-01","checkout":"2027-06-03"},"email":"testa.probington@example.com","phone":"01234567890"}
+HTTP 201
+{"bookingdates":{"checkin":"2027-06-01","checkout":"2027-06-03"},"bookingid":6,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":1}
+
+Observations:
+- The request carries no price at all; the £240 the guest saw is not sent (BUG-16).
+- depositpaid is always false from the UI; the endpoint accepts true from anyone (CMP-05, BUG-04).
+- Screen after success: evidence/web/WEB-03-ui-booking-confirmed.jpg (dates only, no reference or total).

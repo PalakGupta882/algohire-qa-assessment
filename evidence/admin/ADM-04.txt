@@ -1,0 +1,29 @@
+# ADM-04 Admin creates a room with price 0
+Time: 2026-12-05 19:17:04 IST   Response time: 208 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/api/room
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+{"roomName":"Q3879Z","type":"Single","accessible":false,"description":"Zero price check","image":"/images/room1.jpg","roomPrice":0,"features":[]}
+
+--- RESPONSE ---
+HTTP 400 Bad Request
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653802afb14feb8-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:04 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bpauu7JcT9VXWVTlXN6vnRDGbmPaqparlHMJbpDNO5cKCwRrGoYv8OYl3n8WKgFGk4yAWMx%2FFWfj9V%2F7VBaL5hrw8g2i34jTdaoAUYB0izKOOp2u%2F2eD6QVoqG6JruhybV4mAEtd2L2m0nmfmSgQ1cAhpmzoOg1H%2Fg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: ggwZBzIhR4i7BmGj8Hk9cQ
+
+{"error":"BAD_REQUEST","errorCode":400,"errorMessage":"Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.automationintesting.model.db.Room> com.automationintesting.api.RoomController.createRoom(com.automationintesting.model.db.Room,java.lang.String) throws java.sql.SQLException: [Field error in object 'room' on field 'roomPrice': rejected value [0]; codes [Min.room.roomPrice,Min.roomPrice,Min.int,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [room.roomPrice,roomPrice]; arguments []; default message [roomPrice],1]; default message [must be greater than or equal to 1]] ","fieldErrors":["must be greater than or equal to 1"]}

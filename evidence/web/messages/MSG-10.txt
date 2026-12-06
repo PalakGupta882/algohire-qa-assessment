@@ -1,0 +1,29 @@
+# MSG-10 Unicode and apostrophe in name and subject
+Time: 2026-12-05 19:06:03 IST   Response time: 603 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Zoë O'Brien-Ünal","email":"testa.probington@example.com","phone":"01234567890","subject":"Café — señor 🙂 check","description":"Is late check-in possible on arrival day?"}
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6537006ff48bccd-MRS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:36:03 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hESHhdBRgE7mBLI8TTW2uxTrRAemI2%2FOLaOddzY%2FtlOVj3MA2%2F2HT63DmaYiCO4z61IpjfYQUWKpONoIk91Jr1FhUggqVS4pskLz6CVKK1Q4SHkz%2FL6i4PVK3UX2qsdi265qVHXMZIdudVi6UvevkIsXMCDUrHkhMw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.e9jw
+x-railway-edge: cdg1
+x-railway-request-id: fzpA4fnoTWOJPCMDjUJq2g
+
+{"success":true}

@@ -1,0 +1,27 @@
+# ADM-11 Public reservation data for deleted room 4
+Time: 2026-12-05 19:17:06 IST   Response time: 31296 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/ui-api/room/4
+Content-Type: application/json
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 500 Internal Server Error
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65380351ebc1301-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:37 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=m4yveua10TvllAkNQipEnMss20%2F7GUwN7r09ObPZP%2BZGfkBi39%2BJeYYPFVpANBMEnveip%2BsgJQcXB1jiQ0QPxaegHkHyeMQrnsBUjCYr0Or4KzXdChXme9KMZI1f%2Bmnn%2Fsh3cxGkA1ewCxsAaeNYrSJSa86VEc6Jjg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.aydy
+x-railway-edge: ams1
+x-railway-request-id: HCYXSflUR-WD92D6N8N_Fg
+
+{"timestamp":"2026-12-05T13:47:37.536Z","status":500,"error":"Internal Server Error","path":"/room/4"}

@@ -1,0 +1,25 @@
+# PERM-13 Delete my own message without login
+Time: 2026-12-05 19:09:57 IST   Response time: 528 ms
+
+--- REQUEST ---
+DELETE https://automationintesting.online/api/message/2
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 403 Forbidden
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65375bf6f895392-AMS
+connection: keep-alive
+date: Sat, 05 Dec 2026 13:39:58 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=y%2F%2FEhRDrvRO7EY1KsEeQ7bY0jKETQg4Cgihf2EdzsLs83GTC52K3ifvuNohkqRMFJ1r89UMAPbkl9czH5oT53CcquC6utoTT8AIsIdpSs%2F3U%2FZa8xTrskgspaRK7Zl79L59ZH4Z66X3Mp9IOZPwd7pviXX13bt58BQ%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: WA1pXholRxu5CuBW5nX1uw
+
+

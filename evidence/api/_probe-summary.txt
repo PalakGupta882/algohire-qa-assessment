@@ -1,0 +1,56 @@
+API-01   201    945ms  GET /ping health check  Created
+API-02   200    662ms  POST /auth valid credentials  token received
+API-03   200    241ms  POST /auth wrong password  {"reason":"Bad credentials"}
+API-04   200    215ms  POST /auth empty body  {"reason":"Bad credentials"}
+API-05   200    235ms  POST /auth valid creds but no Content-Type  {"reason":"Bad credentials"}
+API-06   200    227ms  POST /booking valid (no auth needed)  {"bookingid":4070,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"
+API-07   200    233ms  GET /booking/4070 read back  {"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10",
+API-08   403    223ms  PUT without any auth  Forbidden
+API-09   403    249ms  PUT with invalid Cookie token  Forbidden
+API-10   403    235ms  PUT with valid token sent as Bearer header  Forbidden
+API-11   403    235ms  PUT with valid token as ?token= query  Forbidden
+API-12   403    218ms  PUT with Basic auth, wrong password  Forbidden
+API-13   200    247ms  PUT with valid Basic auth  {"firstname":"Changed","lastname":"Guestg7nqo","totalprice":150,"depositpaid":tr
+API-14   200    311ms  PUT with valid Cookie token  {"firstname":"Cookie","lastname":"Guestg7nqo","totalprice":150,"depositpaid":tru
+API-15   400    233ms  PUT with a partial body (as the PATCH doc example shows)  Bad Request
+API-16   200    220ms  PATCH partial update with token  {"firstname":"Cookie","lastname":"Guestg7nqo","totalprice":175,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10"
+API-17   403    234ms  PATCH without auth  Forbidden
+API-18   405    228ms  PUT on a booking id that does not exist  Method Not Allowed
+API-19   403    232ms  DELETE without auth  Forbidden
+API-20   201    229ms  DELETE with valid token  Created
+API-21   404    234ms  GET deleted booking  Not Found
+API-22   405    228ms  DELETE the same booking again  Method Not Allowed
+API-23   404    233ms  GET /booking/abc (non-numeric id)  Not Found
+API-24   500    232ms  POST missing firstname  Internal Server Error
+API-25   500    249ms  POST empty JSON object  Internal Server Error
+API-26   200    233ms  POST checkout before checkin  {"bookingid":4109,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-05","checkout":"
+API-27   200    234ms  POST checkin equals checkout (0 nights)  {"bookingid":4113,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-20","checkout":"
+API-28   200    222ms  POST negative totalprice  {"bookingid":4117,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":-500,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":
+API-29   200    233ms  POST totalprice as text  {"bookingid":4120,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":
+API-30   200    221ms  POST depositpaid as text  {"bookingid":4124,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"
+API-31   200    241ms  POST impossible date 2027-02-30  {"bookingid":4126,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-02","checkout":"
+API-32   200    230ms  POST non-date checkin  {"bookingid":4129,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"
+API-33   200    235ms  POST firstname 5000 chars  {"bookingid":4135,"booking":{"firstname":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+API-34   200    230ms  POST decimal totalprice 99.99  {"bookingid":4139,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":99,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2
+API-35   400    246ms  POST malformed JSON  Bad Request
+API-36   500    227ms  POST Content-Type text/plain  Internal Server Error
+API-37   200    236ms  POST dates in the past (2001)  {"bookingid":4146,"booking":{"firstname":"Probe","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2001-01-01","checkout":"
+API-38   200    232ms  POST text/xml body (doc example)  <?xml version='1.0'?> <created-booking> <bookingid>4152</bookingid> <booking> <firstname>Xml</firstname> <lastname>Guestg7nqo</lastname>
+API-39   200    247ms  POST urlencoded body (doc example)  {"bookingid":4155,"booking":{"firstname":"Form","lastname":"Guestg7nqo","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2027-04-01","checkout":"2
+API-40   200    215ms  GET urlencoded booking with Accept: application/xml  <?xml version='1.0'?>
+<booking>
+    <firstname>Form</firstname>
+    <lastname>Guestg7nqo</lastname>
+    <totalprice>111<
+API-41   418    234ms  GET with Accept: text/plain  I'm a Teapot
+API-42   200    229ms  GET with Accept: application/x-www-form-urlencoded  formurlencoded is not a function
+API-43   200    232ms  POST booking for filter tests (checkin 2031-05-10, checkout 2031-05-15)  {"bookingid":4160,"booking":{"firstname":"Filterg7nqo","lastname":"Guestg7nqo","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2031-05-10","check
+API-44   200    215ms  GET ?firstname=Filterg7nqo  INCLUDES 4160 (1 ids)
+API-45   200    234ms  GET ?firstname=filterg7nqo (lower case)  does NOT include 4160 (0 ids)
+API-46   200    217ms  GET ?checkin=2031-05-10 (equal; doc says >=)  does NOT include 4160 (0 ids)
+API-47   200    232ms  GET ?checkin=2031-05-09 (one day earlier)  INCLUDES 4160 (1 ids)
+API-48   200    214ms  GET ?checkout=2031-05-15 (equal; doc says >=)  INCLUDES 4160 (1 ids)
+API-49   200    231ms  GET ?checkout=2031-05-20 (later; doc says must be excluded)  INCLUDES 4160 (1 ids)
+API-50   200    223ms  GET ?checkout=2031-05-14 (earlier; doc says include)  does NOT include 4160 (0 ids)
+API-51   500    239ms  GET ?checkin=not-a-date  Internal Server Error
+API-52   404    229ms  GET unknown route /bookings  Not Found

@@ -1,0 +1,29 @@
+# ADM-06 Admin changes room 4 price £120 -> £95
+Time: 2026-12-05 19:17:05 IST   Response time: 219 ms
+
+--- REQUEST ---
+PUT https://automationintesting.online/api/room/4
+Content-Type: application/json
+Accept: application/json
+Cookie: token=<redacted>
+
+{"roomid":4,"roomName":"Q3879","type":"Family","accessible":true,"description":"Made-up room for QA state checks","image":"/images/room2.jpg","roomPrice":95,"features":["WiFi","TV"]}
+
+--- RESPONSE ---
+HTTP 202 Accepted
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a653802dbdacfeb8-AMS
+connection: keep-alive
+content-type: application/json
+date: Sat, 05 Dec 2026 13:47:05 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=qShLm9V6e38LzS05vskpycju%2BT0Z5wO94rapZOboctZT7tY7egfuHTLojw5VzIfTnRGzA2qZTXn6eDVPEE9UY7GSu0HWYo%2BS0oaXe9NXzgOjjyBPHwzyiYBQKWMqSKN1jl9xpcHspmxrvmG%2BoC%2BrOYutDAM85%2FMiFg%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.cycp
+x-railway-edge: ams1
+x-railway-request-id: MWu6DnNPTca5ogSO5nX1uw
+
+{"accessible":true,"description":"Made-up room for QA state checks","features":["WiFi","TV"],"image":"/images/room2.jpg","roomName":"Q3879","roomPrice":95,"roomid":4,"type":"Family"}

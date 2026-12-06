@@ -1,0 +1,29 @@
+# MSG-02 Message 20 chars (min)
+Time: 2026-12-05 19:05:30 IST   Response time: 527 ms
+
+--- REQUEST ---
+POST https://automationintesting.online/ui-api/message
+Content-Type: application/json
+Accept: application/json
+
+{"name":"Testa Probington","email":"testa.probington@example.com","phone":"01234567890","subject":"Booking enquiry","description":"Twenty chars exactly"}
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a6536f369dba29c2-MRS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:35:30 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FSq3%2BaguwtTPjRDqsNuvwWulcb5BEwEZsN%2BK70CZHlBot4l0KIGTOu0vJYFdffsL9ntBcZs%2BhI65%2B%2BV5rCbrYmBnz3nef2moI2aTTQ5FkTHz0RHPVSqEVtadERmosv5xuGbNBStz2QmEXCUC3CT1pbxIOKo1Vf%2FR7A%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: cdg1.8vsn
+x-railway-edge: cdg1
+x-railway-request-id: JpWQXq52QcyZG4bass7a6g
+
+{"success":true}

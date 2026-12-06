@@ -1,0 +1,27 @@
+# PERM-06 GET /api/report/room/1
+Time: 2026-12-05 19:09:27 IST   Response time: 757 ms
+
+--- REQUEST ---
+GET https://automationintesting.online/api/report/room/1
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 200 OK
+alt-svc: h3=":443"; ma=86400
+cf-cache-status: DYNAMIC
+cf-ray: a65375028ef39a64-AMS
+connection: keep-alive
+content-encoding: br
+content-type: application/json
+date: Sat, 05 Dec 2026 13:39:27 GMT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZL4za2nAboSDdWmqA3zz543Fu406s5ynUNaLskt%2FCreJIns%2BPBL2omY4FKhxr2MP5hHcvEWZz5Dl6f8ucFoaMqVBhpkQdnmibWfnwx5Ya%2Fkm9W%2F7fA5EiMpDdoQJHdI844gJAjggvLVvcCmFkwoVHbfKCiepDSxa%2Fw%3D%3D"}]}
+server: cloudflare
+transfer-encoding: chunked
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-hikari-trace: ams1.b55h
+x-railway-edge: ams1
+x-railway-request-id: 0Bk8g8xYRkyBS8Q0s_GTAg
+
+{"report":[{"end":"2026-02-05","start":"2026-02-01","title":"Unavailable"},{"end":"2026-12-06","start":"2026-12-05","title":"Unavailable"}]}

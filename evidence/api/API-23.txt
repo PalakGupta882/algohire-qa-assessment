@@ -1,0 +1,22 @@
+# API-23 GET /booking/abc (non-numeric id)
+Time: 2026-12-05 18:58:46 IST   Response time: 233 ms
+
+--- REQUEST ---
+GET https://restful-booker.herokuapp.com/booking/abc
+Accept: application/json
+
+
+--- RESPONSE ---
+HTTP 404 Not Found
+content-length: 9
+content-type: text/plain; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:46 GMT
+etag: W/"9-0gXL1ngzMqISxa6S1zx3F4wtLyg"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Jl6JuyWKeutuo%2FvDW00mIF0HKb4CShA7pa3cmgWxMu8%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477326"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=Jl6JuyWKeutuo%2FvDW00mIF0HKb4CShA7pa3cmgWxMu8%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477326"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+Not Found

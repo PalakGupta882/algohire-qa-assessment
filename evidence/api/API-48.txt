@@ -1,0 +1,22 @@
+# API-48 GET ?checkout=2031-05-15 (equal; doc says >=)
+Time: 2026-12-05 18:58:52 IST   Response time: 214 ms
+
+--- REQUEST ---
+GET https://restful-booker.herokuapp.com/booking?firstname=Filterg7nqo&checkout=2031-05-15
+
+
+
+--- RESPONSE ---
+HTTP 200 OK
+content-length: 20
+content-type: application/json; charset=utf-8
+date: Sat, 05 Dec 2026 13:28:52 GMT
+etag: W/"14-4+r3IrwtsY8nb5e8MaXp9Q0P1aU"
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=4nuxPOZLI0QvI3B58POE3LfDXyLn9IaFjiYccThqDBY%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1796477332"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=4nuxPOZLI0QvI3B58POE3LfDXyLn9IaFjiYccThqDBY%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796477332"
+server: Heroku
+via: 1.1 heroku-router
+x-powered-by: Express
+
+[{"bookingid":4160}]
