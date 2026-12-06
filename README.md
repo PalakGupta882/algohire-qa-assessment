@@ -11,7 +11,7 @@ Testing of the **Shady Meadows B&B** website (`automationintesting.online`), the
 | # | Deliverable | Where |
 |---|---|---|
 | 1 | This index, scope, environment, AI note | `README.md` |
-| 2 | Report: Part 1 product brief, Part 2 exploratory sessions, Part 4 API findings, Part 5 summary, Part 6 bug reports (16), Part 7 strategy | [`report/report.pdf`](report/report.pdf) (source: `report/report.md`) |
+| 2 | Report: Part 1 product brief, Part 2 exploratory sessions, Part 4 API findings, Part 5 summary, Part 6 bug reports (18), Part 7 strategy | [`report/report.pdf`](report/report.pdf) (source: `report/report.md`) |
 | 3 | 35 test cases with priority, type, layer, the 8 to automate first and the result of each run | [`test-cases/test-cases.xlsx`](test-cases/test-cases.xlsx) (also `.csv`) |
 | 4 | Postman collection (37 requests, 9-step chained flow) and environment, no tokens or passwords | [`api/collection.json`](api/collection.json), [`api/environment.json`](api/environment.json) |
 | 5 | SQL: required queries, 19-problem data audit, constraints, data-to-API checks | [`sql/queries.sql`](sql/queries.sql), output in [`evidence/sql/query-output.txt`](evidence/sql/query-output.txt) |
@@ -20,7 +20,7 @@ Testing of the **Shady Meadows B&B** website (`automationintesting.online`), the
 
 ## Scope
 
-- **Website:** home, availability, room page and booking, contact form, admin rooms/bookings/messages (through the admin API), accessibility and mobile basics. The live public site was used, not a local copy.
+- **Website:** home, availability, room page and booking, contact form, admin rooms/bookings/messages/logout (admin API and admin pages), accessibility and mobile basics. The live public site was used, not a local copy.
 - **API:** auth, booking CRUD, permissions, validation, content types, search filters, docs vs behaviour.
 - **Data:** the provided PostgreSQL script.
 - **Out of scope (by the rules):** load testing, security attacks and scraping. Branding edits were also skipped, because they would change the shared site for everyone.
@@ -31,7 +31,7 @@ Testing of the **Shady Meadows B&B** website (`automationintesting.online`), the
 |---|---|
 | Browser | Microsoft Edge 158.0.4370.45 (Chromium); Playwright 1.61.1 with the same Edge (headless) |
 | OS / device | Windows 11 Home 10.0.26300, HP Laptop 15-fd0xxx (16 GB); mobile checks at 390x844 |
-| Date / time | 5 Dec 2026, 18:56–19:35 IST (each evidence file has its own timestamp) |
+| Date / time | 5 Dec 2026, 18:56–19:35 IST, and the admin pages on 6 Dec 2026, 08:41–08:47 IST (each evidence file has its own timestamp) |
 | Runtime | Node 24.18, Newman 6.2.3, PGlite 0.6.1 (PostgreSQL 19 in WebAssembly) |
 | Test data | Made-up only (Testa Probington, `@example.com`, 01234567890); test records deleted after use |
 
@@ -58,8 +58,10 @@ Postman users: import `api/collection.json` and `api/environment.json`, set `rb_
 | BUG-01 Only the first 3 rooms are ever shown; others can't be booked | Bug (UI vs API) | S2 / P1 |
 | BUG-03 Deleting a room orphans its future bookings; room page spins forever | Bug (state) | S2 / P1 |
 | BUG-04 Public booking API accepts deposit-paid, missing room, past dates | Bug (website vs API) | S2 / P1 |
+| BUG-16 Price never stored: admin total differs from the guest's and changes with the room price | Bug (UI vs admin) | S2 / P2 |
+| BUG-17 Logout does not end the session; token cookie readable by scripts | Security basics | S2 / P2 |
 
-All 16 are in the report with steps, expected-result source, severity/priority reasons and evidence.
+All 18 are in the report with steps, expected-result source, severity/priority reasons and evidence.
 
 ## AI tools used
 

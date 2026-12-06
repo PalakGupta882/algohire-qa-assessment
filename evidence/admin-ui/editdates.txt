@@ -1,0 +1,14 @@
+# Admin UI step "editdates"  started 2026-12-06 08:46:29 IST  (Playwright 1.61.1, Microsoft Edge headless, Windows 11)
+room E9129 id 5, booking 5 2029-06-10 > 2029-06-12
+edit fields now: Testa ; Probington ; 10/06/2029 ; 08/06/2029
+after confirm: alert=(none) | row: -
+stored booking: {"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":5,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":5}
+cleanup: booking 202, room 202
+
+--- API calls made by the page ---
+2026-12-06 08:46:30 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:46:30 IST  GET /ui-api/message/count -> 200  resp={"count":4}
+2026-12-06 08:46:31 IST  GET /ui-api/booking/?roomid=5 -> 308  resp=
+2026-12-06 08:46:31 IST  GET /ui-api/room/5 -> 200  resp={"accessible":false,"description":"Made-up room for the booking edit check","features":[],"image":"/images/room2.jpg","roomName":"E9129","roomPrice":100,"roomid":5,"type":"Double"}
+2026-12-06 08:46:31 IST  GET /ui-api/booking?roomid=5 -> 200  resp={"bookings":[{"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":5,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":5}]}
+2026-12-06 08:46:33 IST  PUT /ui-api/booking/5 -> 409  req={"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-08"},"bookingid":5,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":5}  resp={"error":"Failed to update booking"}

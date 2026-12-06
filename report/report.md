@@ -1,14 +1,14 @@
 # QA take-home assessment report
 
 **Shady Meadows B&B website · Restful-booker API · booking data audit**
-Candidate: Palak Gupta · Algohire QA Engineer · Testing done 5 Dec 2026 (IST) · Repository: _&lt;repo link&gt;_
+Candidate: Palak Gupta · Algohire QA Engineer · Testing done 5–6 Dec 2026 (IST) · Repository: _&lt;repo link&gt;_
 
 | Item | Value |
 |---|---|
 | Website | Live public site `automationintesting.online` (restful-booker-platform v2.2, per footer). Not run locally. |
 | API | `restful-booker.herokuapp.com` (docs: `/apidoc/index.html`) |
 | Database | Provided script on PostgreSQL 19 (PGlite 0.6.1, run with `npm run sql`); same file runs on dbfiddle.uk |
-| Browser | Microsoft Edge 158.0.4370.45 (Chromium), also headless Edge 158 via Playwright 1.61.1 |
+| Browser | Microsoft Edge 158.0.4370.45 (Chromium), also headless Edge 158 via Playwright 1.61.1 (admin pages, 6 Dec 08:41–08:47 IST) |
 | OS / device | Windows 11 Home 10.0.26300 · HP Laptop 15-fd0xxx, 16 GB RAM · 1528x698 viewport; mobile checks at 390x844 |
 | Tools | Edge DevTools / page network capture, Node 24 scripts (every request saved to `evidence/`), Postman collection run with Newman 6.2.3, Playwright |
 | Test data | Made-up only: "Testa Probington", `@example.com`, `01234567890`. Every record I created was deleted afterwards where the API allowed it. |
@@ -89,7 +89,9 @@ Three charters, run on 5 Dec 2026. Times are the real clock times of each run. N
 
 ### Session 2 · Admin area: room and booking state changes
 **Charter:** Explore admin room management through its full life cycle (create, book, edit, delete) with **state-based testing** and the **saboteur tour**, to discover changes that leave bookings or the public site inconsistent.
-**Time:** 19:13–19:19 IST for the admin API pass (`evidence/admin/`, `evidence/web/permissions/`). Admin login used the demo credentials from `.env`. All calls are the admin API; I didn't click through the admin pages in this session.
+**Time:** Part A 5 Dec 19:13–19:19 IST through the admin API (`evidence/admin/`, `evidence/web/permissions/`). Part B 6 Dec 08:41–08:47 IST through the admin pages, in Playwright (headless Edge 158), signed in by the login API with the demo credentials from `.env` (`evidence/admin-ui/`; each step logs the page's API calls).
+
+**Part A · admin API**
 
 | Note | What I tried | What I saw |
 |---|---|---|
@@ -102,7 +104,22 @@ Three charters, run on 5 Dec 2026. Times are the real clock times of each run. N
 | S2-7 | Admin booking record | Has no email or phone in the response, so admin cannot contact the guest from it (question for PO). |
 | S2-8 | Opened `/admin` and `/admin/rooms` while logged out | Redirects to the login form (good), but the header shows a **Logout** button to a user who is not logged in (`WEB-10`, 6 Dec 08:23 IST). Minor UI state issue. |
 
-**Covered:** rooms CRUD, permissions, booking/room coupling. **Skipped:** branding edits (would change the shared site for everyone), report calendar UI, message read flow in the UI (TC-F12).
+**Part B · admin pages**
+
+| Note | What I tried | What I saw |
+|---|---|---|
+| S2-9 | Mapped Rooms, Report, Messages, Branding | The create-room form has number, type, accessible, price, features, but **no image or description**. The page sends a hard-coded image `https://www.mwtestconsultancy.co.uk/img/room1.jpg` (does not load) and "Please enter a description for this room", so every room an admin creates shows a broken image and placeholder text to guests. This is the root cause of S1-6 (TC-UI04). |
+| S2-10 | Create with empty number and price, then price "abc" | Only "Failed to create room": no field named, no check before sending (`S2B-rooms-a/b`). → **BUG-18** |
+| S2-11 | Same room number twice | Accepted with no warning: two "U1157" rows (`S2B-rooms-d`). Confirms the cause of BUG-14 in the UI. |
+| S2-12 | Public home after creating rooms | 3 cards; `/ui-api/room` has 5 (`S2B-rooms-e`): BUG-01 seen from the admin side (TC-I02). |
+| S2-13 | Delete a room with the "x" icon | One click deletes: no confirmation, no undo (`S2B-rooms-g`). With BUG-03 a misclick orphans bookings. → **BUG-18** |
+| S2-14 | Guest books 2 nights in a £100 room; admin opens the room page; then room price → £150 | Booking row shows Price **200** (guest was shown £240); after the price change the same booking shows **300** (`S2B-bookings2-a/b`). → **BUG-16** |
+| S2-15 | Edit that booking to checkout before checkin | `PUT /ui-api/booking` → 409 "Failed to update booking"; the page shows nothing and stays in edit mode, so the admin cannot tell it failed (`S2B-editdates`). Edit mode shows Price 100 where view mode showed 200; "Deposit paid?" is a free-text box. → **BUG-18** |
+| S2-16 | Messages: Unicode name and emoji subject; open one; 255-character name | Unicode shown correctly; opening marks it read and the badge drops 4 → 3 (TC-N05, TC-F12 pass). The 255-char name does not wrap: it covers the subject and the delete icon and widens the page to 2642 px (`S2B-messages-a-list.png`). → **BUG-11** |
+| S2-17 | Logout, then reuse the old token | Logout clears the cookie and goes home, but the **old token still works** (`GET /api/booking` 200, validate 200). The token cookie is not HttpOnly and not Secure (`session.txt`). → **BUG-17** |
+| S2-18 | Watched the inbox after test bookings | Every website booking also adds a message "You have a new booking!" from the guest: notifications are mixed into guest messages (question for PO). |
+
+**Covered:** rooms CRUD (API and pages), room-page bookings and edit, messages read/delete, logout and session, permissions. **Skipped:** branding edits (would change the shared site for everyone); Report calendar beyond a load check (the month was empty after a data reset).
 
 ### Session 3 · Contact form, input boundaries, accessibility, mobile
 **Charter:** Explore the contact and booking forms with **boundary value analysis** and the **"long text and odd characters" tour**, then a WCAG level-A and mobile pass, to discover input handling and feedback gaps.
@@ -298,13 +315,14 @@ Kinds: **Bug**, **UX**, **Accessibility**, **Documentation mismatch**, **Data**.
 **Expected:** Examples that work when copied; documented formats supported or removed. **Why:** First thing an integrator copies; costs every new client time.
 **Evidence:** `evidence/api/API-15.txt`, `API-42.txt`, `API-01.txt`, `API-20.txt`, `apidoc_api_data.js`.
 
-### BUG-11 · Contact form: a name over 255 characters fails after ~20 s and the page shows nothing
+### BUG-11 · Long names: over 255 characters the contact form fails after ~20 s with no message; at 255 they break the admin inbox
 **Kind:** UX (plus server validation bug) · **Severity S3 · Priority P2**
 **Steps:** Home → contact form → Name of 256+ characters, valid email `testa.probington@example.com`, phone `01234567890`, subject, message → Submit. Wait 30 s.
 **Actual:** `POST /ui-api/message` stays pending ~20 s, then 500 `Failed to create message`. No spinner, no error, no success; Submit stays enabled; the guest thinks it was sent or tries again. Direct API: 255 chars → 200, 256 → 500.
 **Expected:** Field limited to 255 (`maxlength`) or a 400 "Name must be at most 255 characters", shown within a few seconds. Source: the form already shows length messages for other fields; Nielsen heuristic "visibility of system status".
+**Related (admin):** a 255-character name (accepted) does not wrap in Admin → Messages: it covers the subject and the delete icon and makes the page 2642 px wide (6 Dec 08:44 IST).
 **Why S3/P2:** Lost enquiries, invisible to the owner; same proxy-hang pattern as BUG-03.
-**Evidence:** `evidence/web/WEB-04-contact-long-name-silent-500.gif`, `WEB-04-contact-long-name-no-feedback.jpg`, `evidence/web/messages/MSG-12.txt`, `MSG-13.txt`.
+**Evidence:** `evidence/web/WEB-04-contact-long-name-silent-500.gif`, `WEB-04-contact-long-name-no-feedback.jpg`, `evidence/web/messages/MSG-12.txt`, `MSG-13.txt`, `evidence/admin-ui/S2B-messages-a-list.png`, `evidence/admin-ui/messages.txt`.
 
 ### BUG-12 · Booking form errors do not say which field is wrong
 **Kind:** UX · **Severity S3 · Priority P3**
@@ -350,15 +368,31 @@ Three confirmed guests (1, 2, 6) are due in physical room 101 on 12 March; all t
 **Fix:** idempotency key / partial unique index on captured charges; refund step on cancellation; daily reconciliation query A12 as an alert.
 **Evidence:** `evidence/sql/query-output.txt` (A09, A11, A12).
 
-### BUG-16 · The price the guest is shown is never sent or stored
+### BUG-16 · The price is never stored: admin sees a different total from the guest, and it changes when the room price changes
 **Kind:** Bug (integration: UI, API, admin) · **Severity S2 · Priority P2**
-**Steps:** Reservation page for room 1, 1–3 Jun 2027 → note "Total £240" → book (made-up guest) → capture `POST /ui-api/booking` → as admin, `GET /api/booking?roomid=<id>`; then change the room price.
-**Actual:** The request has no price field (`CMP-00`); the stored booking has no price (`ADM-08`); after admin changes the price (£120 → £95, `ADM-06`) nothing records what the guest agreed to pay. The confirmation shows only dates (`WEB-03`).
-**Expected:** The quoted total (or nights + rate + fees) is stored with the booking and shown to guest and admin. Source: the price summary is a quote; Restful-booker, the sibling API, stores `totalprice`; data audit A09 shows the cost of not computing it on the server.
-**Why S2/P2:** Disputes at checkout; owner cannot reconcile income.
-**Evidence:** `evidence/compare/CMP-00-request-captured-from-website.txt`, `evidence/admin/ADM-06.txt`, `ADM-08.txt`, `evidence/web/WEB-03-ui-booking-confirmed.jpg`.
+**Steps:** 1) Admin creates a room at £100. 2) Guest books it for 2 nights (10–12 Jun 2029); the guest's price summary is £100 x 2 + £25 + £15 = **£240**. 3) Admin → room page → booking row. 4) Admin changes the room price to £150 and reloads.
+**Actual:** The booking request has no price field (`CMP-00`) and the stored booking has none (`ADM-08`). The admin row shows Price **200** (fees missing). After the room price change, the same booking shows **300**: the "price" is recalculated from today's room rate. The guest confirmation shows only dates (`WEB-03`).
+**Expected:** The quoted total (or nights, rate and fees) is stored when the booking is made and shown unchanged to guest and admin. Source: the price summary is a quote; Restful-booker, the sibling API, stores `totalprice`; data audit A09 shows what happens when totals are not fixed on the server.
+**Why S2/P2:** Every price change silently rewrites what past guests owe; disputes at checkout; income cannot be reconciled.
+**Evidence:** `evidence/admin-ui/bookings2.txt`, `S2B-bookings2-a-price-200.png`, `S2B-bookings2-b-price-after-room-change.png`, `evidence/compare/CMP-00-request-captured-from-website.txt`, `evidence/admin/ADM-08.txt`, `evidence/web/WEB-03-ui-booking-confirmed.jpg`.
 
-**Non-obvious areas covered:** BUG-01 (admin → public), BUG-03 (state change), BUG-04 and BUG-16 (website vs API). **From the API:** BUG-05 to BUG-10. **From the data:** BUG-14, BUG-15.
+### BUG-17 · Logout does not end the session: the old token keeps working, and the cookie is readable by scripts
+**Kind:** Bug (security basics) · **Severity S2 · Priority P2**
+**Steps:** 1) Sign in to admin. 2) Note the `token` cookie's flags. 3) Click Logout. 4) Send `GET /api/booking?roomid=1` and `POST /api/auth/validate` with the old token.
+**Actual:** Cookie flags: `HttpOnly=false`, `Secure=false`, `SameSite=Lax`, and `document.cookie` can read it (the admin page even posts it in a request body to `/ui-api/auth/validate`). After Logout both calls return **200**: the token is still valid on the server.
+**Expected:** Logout invalidates the token on the server (401 afterwards); the session cookie is HttpOnly and Secure. Source: OWASP Session Management Cheat Sheet (logout, cookie attributes); OWASP ASVS 3.3.1.
+**Why S2/P2:** A token copied from a shared or stolen browser stays usable after the owner logs out, giving access to bookings and guest data. Not S1 because a token must be obtained first.
+**Evidence:** `evidence/admin-ui/session.txt` (6 Dec 08:45 IST), `evidence/admin-ui/map.txt` (validate call with the token in the body, redacted).
+
+### BUG-18 · Admin actions fail silently or with no field named, and deletes need no confirmation
+**Kind:** UX (admin) · **Severity S3 · Priority P2**
+**Steps:** Admin → Rooms: Create with number and price empty, then with price "abc"; click the "x" on a room. Admin → room page → edit a booking, set checkout before checkin, click the tick.
+**Actual:** Create shows only "Failed to create room" (which field?). The "x" deletes the room at once: no confirmation, no undo. The booking edit gets `409 "Failed to update booking"` from the server, but the page shows nothing and stays in edit mode with the wrong dates.
+**Expected:** Field-level messages ("Price must be a number"); a confirmation before deleting a room (more so when it has bookings, see BUG-03); a visible error when a save fails. Source: Nielsen heuristics "error prevention" and "help users recognise, diagnose and recover from errors".
+**Why S3/P2:** The owner believes a booking was changed when it was not, or deletes a room (and orphans its bookings) with one misclick.
+**Evidence:** `evidence/admin-ui/rooms.txt`, `S2B-rooms-a-empty-create.png`, `S2B-rooms-b-text-price.png`, `S2B-rooms-g-after-delete.png`, `evidence/admin-ui/editdates.txt`, `S2B-editdates-b-after-confirm.png`.
+
+**Non-obvious areas covered:** BUG-01 (admin → public), BUG-03 and BUG-17 (state change), BUG-04 and BUG-16 (website vs API vs admin). **From the API:** BUG-05 to BUG-10. **From the data:** BUG-14, BUG-15.
 
 ---
 
@@ -368,12 +402,12 @@ Three confirmed guests (1, 2, 6) are due in physical room 101 on 12 March; all t
 
 | Layer | Share | What goes here | Why |
 |---|---|---|---|
-| Unit (service code) | ~50% of tests | Date rules, length/format rules, price = nights x rate + fees, overlap check | 12 of my 16 bugs are rules the server should own; fastest feedback |
-| API / contract | ~30% | Every endpoint: status codes, validation, **permission matrix** (anonymous / admin x read / write), DB constraints | Website, admin and partners all go through these; BUG-02/04/07/08 live here |
+| Unit (service code) | ~50% of tests | Date rules, length/format rules, price = nights x rate + fees, overlap check | 13 of my 18 bugs are rules or checks the server should own; fastest feedback |
+| API / contract | ~30% | Every endpoint: status codes, validation, **permission matrix** (anonymous / admin x read / write), DB constraints | Website, admin and partners all go through these; BUG-02/04/07/08/17 live here |
 | UI end-to-end | ~10%, 6–10 journeys | Book a room, availability vs API (BUG-01), admin room → public, contact form, mobile smoke | Only the seams the API cannot see; slow and flaky if overused |
 | Manual exploratory | ~10% of time, each release | New features, accessibility with a screen reader, mobile, odd data | Found BUG-03, BUG-11, BUG-13 that no scripted check was looking for |
 
-**Smoke suite (under 5 min, every deploy):** API ping; home renders rooms = `/ui-api/room` count; availability call returns rooms; book a far-future room end to end and delete it; admin login; anonymous `GET /api/message` refused.
+**Smoke suite (under 5 min, every deploy):** API ping; home renders rooms = `/ui-api/room` count; availability call returns rooms; book a far-future room end to end and delete it; admin login, and the token is invalid after logout; anonymous `GET /api/message` refused.
 **Regression suite (every merge / nightly):** full Postman collection via Newman; Playwright journeys; data-driven boundaries (names, phone, message, dates); permission matrix; nightly reconciliation SQL on staging (A06, A09, A11–A13).
 **Release checklist:** smoke green · regression green or every failure mapped to a known bug · no open S1/P1 · axe scan + keyboard pass on changed pages · 390 px check · DB constraints and migrations reviewed · API docs updated with any contract change · 5xx and booking-error dashboards watched for 1 hour · rollback plan.
 
@@ -393,11 +427,11 @@ Three confirmed guests (1, 2, 6) are due in physical room 101 on 12 March; all t
 
 | # | Problem | Change | Effort | Value |
 |---|---|---|---|---|
-| 1 | Anyone can read guest messages (BUG-02) | Require the admin session on all `GET /api/message*`; add the permission matrix to CI | S (hours) | Very high |
+| 1 | Anyone can read guest messages; tokens outlive logout (BUG-02, BUG-17) | Require the admin session on all `GET /api/message*`; revoke tokens on logout; HttpOnly + Secure cookie; permission matrix in CI | S (hours to a day) | Very high |
 | 2 | Double bookings, orphans, bad dates in data (BUG-14, A01–A10) | One server-side booking validator + DB constraints (FKs, `checkout > checkin`, exclusion constraint, unique room number) | M (days) | Very high |
 | 3 | Rooms after the third never shown (BUG-01) | Render all available rooms; add the UI-vs-API Playwright check (TC-I01) to smoke | S | High (revenue) |
 | 4 | Price and deposit not trustworthy (BUG-16, BUG-04, A12) | Compute and store the quote on the server; ignore client `depositpaid`; nightly reconciliation alert | M | High |
-| 5 | Errors invisible or unclear (BUG-11, BUG-12, BUG-13) | 400s with field names, proxy timeout that passes errors through in under 5 s, inline errors, labels and alt text, axe in CI | M | Medium-high |
+| 5 | Errors invisible or unclear (BUG-11, BUG-12, BUG-13, BUG-18) | 400s with field names, proxy timeout that passes errors through in under 5 s, inline errors, labels and alt text, axe in CI | M | Medium-high |
 
 ---
 
@@ -419,5 +453,11 @@ Three confirmed guests (1, 2, 6) are due in physical room 101 on 12 March; all t
 **BUG-12:** booking errors with no field names (`WEB-08`, 19:23 IST).
 ![BUG-12](../evidence/web/WEB-08-BUG-12-booking-errors-without-field-names.png)
 
-**BUG-16 / TC-UX05:** the confirmation shows only dates; no reference or total (`WEB-03`, 19:04 IST).
+**BUG-16:** admin room page after the room price went £100 → £150: the same 2-night booking now shows 300 (it showed 200; the guest was quoted £240) (6 Dec 08:46 IST).
+![BUG-16](../evidence/admin-ui/S2B-bookings2-b-price-after-room-change.png)
+
+**BUG-11 (admin side):** a 255-character name runs over the subject and the delete icon in Admin → Messages (6 Dec 08:44 IST).
+![BUG-11 admin](../evidence/admin-ui/S2B-messages-a-list.png)
+
+**TC-UX05:** the confirmation shows only dates; no reference or total (`WEB-03`, 19:04 IST).
 ![Confirmation](../evidence/web/WEB-03-ui-booking-confirmed.jpg)

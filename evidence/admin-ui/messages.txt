@@ -1,0 +1,27 @@
+# Admin UI step "messages"  started 2026-12-06 08:44:48 IST  (Playwright 1.61.1, Microsoft Edge headless, Windows 11)
+sent message "Zoë O'Brien-Ünal" -> 200
+sent message "LongnameLongnameLongnameLongna...(255 chars)" -> 200
+nav badge before opening: Messages 4
+rows: James Dean Booking enquiry || James Dean || Booking enquiry || Testa Probington You have a new booking! || Testa Probington || You have a new booking! || Zoë O'Brien-Ünal Café — señor 🙂 check || Zoë O'Brien-Ünal || Café — señor 🙂 check || LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLong || LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLong || Long name layout
+unicode row html: <div class="row detail read-false" id="message2"><div class="col-sm-2" data-testid="message2"><p>Zoë O'Brien-Ünal</p></div><div class="col-sm-9" data-testid="messageDescription2"><p>Café — señor 🙂 check</p></div><div class="col-sm-1"><span data-testid="DeleteMessage2" class="fa fa-remove roomDelete"></span></div></div>
+opened message shows: From: Zoë O'Brien-Ünal | Phone: 01234567890 | Email: testa.probington@example.com | Café — señor 🙂 check | Made-up message for the admin messages check. | Close
+nav badge after opening one: Messages 3
+unicode row html after reading: <div class="row detail read-true" id="message2"><div class="col-sm-2" data-testid="message2"><p>Zoë O'Brien-Ünal</p></div><div class="col-sm-9" data-testid="messageDescription2"><p>Café — señor 🙂 check</p></div><div class="col-sm-1"><span data-testid="DeleteMessage2" class="fa fa-remove roomDelete"
+after deleting my 2 messages: badge Messages 2 | rows: James Dean Booking enquiry || James Dean || Booking enquiry || Testa Probington You have a new booking! || Testa Probington || You have a new booking!
+
+--- API calls made by the page ---
+2026-12-06 08:44:50 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:44:50 IST  GET /ui-api/message/count -> 200  resp={"count":4}
+2026-12-06 08:44:51 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Testa Probington","read":false,"subject":"You have a new booking!"},{"id":3,"name":"Zoë O'Brien-Ünal","read":false,"subject":"Café — señor 🙂 check"},{"id":4,"name":"LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnam
+2026-12-06 08:44:52 IST  GET /ui-api/message/3 -> 200  resp={"description":"Made-up message for the admin messages check.","email":"testa.probington@example.com","messageid":3,"name":"Zoë O'Brien-Ünal","phone":"01234567890","subject":"Café — señor 🙂 check"}
+2026-12-06 08:44:53 IST  PUT /ui-api/message/3/read -> 200  resp={"success":true}
+2026-12-06 08:44:53 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Testa Probington","read":false,"subject":"You have a new booking!"},{"id":3,"name":"Zoë O'Brien-Ünal","read":true,"subject":"Café — señor 🙂 check"},{"id":4,"name":"LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongname
+2026-12-06 08:44:53 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:44:54 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Testa Probington","read":false,"subject":"You have a new booking!"},{"id":3,"name":"Zoë O'Brien-Ünal","read":true,"subject":"Café — señor 🙂 check"},{"id":4,"name":"LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongname
+2026-12-06 08:44:54 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:44:56 IST  DELETE /ui-api/message/3 -> 200  resp={"success":true}
+2026-12-06 08:44:56 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Testa Probington","read":false,"subject":"You have a new booking!"},{"id":4,"name":"LongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameLongnameL
+2026-12-06 08:44:56 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:44:57 IST  DELETE /ui-api/message/4 -> 200  resp={"success":true}
+2026-12-06 08:44:57 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Testa Probington","read":false,"subject":"You have a new booking!"}]}
+2026-12-06 08:44:57 IST  GET /ui-api/message/count -> 200  resp={"count":2}

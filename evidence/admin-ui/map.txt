@@ -1,0 +1,36 @@
+# Admin UI step "map"  started 2026-12-06 08:41:00 IST  (Playwright 1.61.1, Microsoft Edge headless, Windows 11)
+
+## /admin/rooms -> landed on /admin/rooms  (screenshot S2B-map-admin-rooms.png)
+Restful Booker Platform Demo | Rooms | Report | Branding | Messages 1 | Front Page | Logout | Room # | Type | Accessible | Price | Room details | 101 | Single | true | 100 | TV, WiFi, Safe | 102 | Double | true | 150 | TV, Radio, Safe | 103 | Suite | true | 225 | Radio, WiFi, Safe | Single | Twin | Double | Family | Suite | false | true | WiFi | TV | Radio | Refreshments | Safe | Views | Create
+controls: a "Restful Booker Platform Demo" ; button(button) "Toggle navigation" ; a "Rooms" ; a#reportLink "Report" ; a#brandingLink "Branding" ; a "Messages 1" ; a#frontPageLink "Front Page" ; button(submit) "Logout" ; input#roomName(text) "" ; select#type(select-one) "Single
+Twin
+Double
+Family
+Suit" ; select#accessible(select-one) "false
+true" ; input#roomPrice(text) "" ; input#wifiCheckbox[name=featureCheck](checkbox) "WiFi" ; input#tvCheckbox[name=featureCheck](checkbox) "TV" ; input#radioCheckbox[name=featureCheck](checkbox) "Radio" ; input#refreshCheckbox[name=featureCheck](checkbox) "Refreshments" ; input#safeCheckbox[name=featureCheck](checkbox) "Safe" ; input#viewsCheckbox[name=featureCheck](checkbox) "Views" ; button#createRoom(submit) "Create"
+
+## /admin/report -> landed on /admin/report  (screenshot S2B-map-admin-report.png)
+Restful Booker Platform Demo | Rooms | Report | Branding | Messages 1 | Front Page | Logout | TodayBackNext | December 2026 | Sun | Mon | Tue | Wed | Thu | Fri | Sat | 29 | 30 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | Test User - Room: 101 | rahul n c - Room: 102 | +2 more | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 01 | 02
+controls: a "Restful Booker Platform Demo" ; button(button) "Toggle navigation" ; a "Rooms" ; a#reportLink "Report" ; a#brandingLink "Branding" ; a "Messages 1" ; a#frontPageLink "Front Page" ; button(submit) "Logout" ; button(button) "Today" ; button(button) "Back" ; button(button) "Next" ; button(button) "29" ; button(button) "30" ; button(button) "01" ; button(button) "02" ; button(button) "03" ; button(button) "04" ; button(button) "05" ; button(button) "06" ; button(button) "07" ; button(button) "08" ; button(button) "09" ; button(button) "10" ; button(button) "11" ; button(button) "12" ; button(button) "+2 more" ; button(button) "13" ; button(button) "14" ; button(button) "15" ; button(button) "16" ; button(button) "17" ; button(button) "18" ; button(button) "19" ; button(button) "20" ; button(button) "21" ; button(button) "22" ; button(button) "23" ; button(button) "24" ; button(button) "25" ; button(button) "26" ; button(button) "27" ; button(button) "28" ; button(button) "29" ; button(button) "30" ; button(button) "31" ; button(button) "01" ; button(button) "02"
+
+## /admin/message -> landed on /admin/message  (screenshot S2B-map-admin-message.png)
+Restful Booker Platform Demo | Rooms | Report | Branding | Messages 1 | Front Page | Logout | Name | Subject | James Dean | Booking enquiry
+controls: a "Restful Booker Platform Demo" ; button(button) "Toggle navigation" ; a "Rooms" ; a#reportLink "Report" ; a#brandingLink "Branding" ; a "Messages 1" ; a#frontPageLink "Front Page" ; button(submit) "Logout"
+
+## /admin/branding -> landed on /admin/branding  (screenshot S2B-map-admin-branding.png)
+Restful Booker Platform Demo | Rooms | Report | Branding | Messages 1 | Front Page | Logout | B&B details | Name | Logo | Description | Map details | Latitude | Longitude | Directions | Contact details | Name | Phone | Email | Address details | Line 1 | Line 2 | Post Town | County | Post Code | Submit
+controls: a "Restful Booker Platform Demo" ; button(button) "Toggle navigation" ; a "Rooms" ; a#reportLink "Report" ; a#brandingLink "Branding" ; a "Messages 1" ; a#frontPageLink "Front Page" ; button(submit) "Logout" ; input#name(text) "Shady Meadows B&B" ; input#logoUrl(text) "/images/rbp-logo.jpg" ; textarea#description(textarea) "Welcome to Shady Meadows, a de" ; input#latitude(text) "52.6351204" ; input#longitude(text) "1.2733774" ; textarea#directions(textarea) "Welcome to Shady Meadows, a de" ; input#contactName(text) "Shady Meadows B&B" ; input#contactPhone(text) "012345678901" ; input#contactEmail(email) "fake@fakeemail.com" ; input#line1(text) "Shady Meadows B&B" ; input#line2(text) "Shadows valley" ; input#postTown(text) "Newingtonfordburyshire" ; input#county(text) "Dilbery" ; input#postCode(text) "N1 1AA" ; button#updateBranding(submit) "Submit"
+
+--- API calls made by the page ---
+2026-12-06 08:41:01 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:41:02 IST  GET /ui-api/message/count -> 200  resp={"count":1}
+2026-12-06 08:41:02 IST  GET /ui-api/room -> 200  resp={"rooms":[{"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"},{"accessible":true,"description":"Vestibulum sollicitudin, lectus ac mollis consequat, 
+2026-12-06 08:41:03 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:41:03 IST  GET /ui-api/message/count -> 200  resp={"count":1}
+2026-12-06 08:41:04 IST  GET /ui-api/report -> 200  resp={"report":[{"end":"2026-02-05","start":"2026-02-01","title":"James Dean - Room: 101"},{"end":"2026-12-07","start":"2026-12-06","title":"Test User - Room: 101"},{"end":"2027-01-05","start":"2027-01-03","title":"Test  User - Room: 101"},{"end":"2026-02-04","start":"2026-02-02","title":"Erica Bowthorpe - Room: 102"},{"end":"2026-12-07","start":"2026-12-06","title":"nikhil n c - Room: 102"},{"end":"20
+2026-12-06 08:41:05 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:41:05 IST  GET /ui-api/message/count -> 200  resp={"count":1}
+2026-12-06 08:41:05 IST  GET /ui-api/message -> 200  resp={"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"}]}
+2026-12-06 08:41:07 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:41:07 IST  GET /ui-api/message/count -> 200  resp={"count":1}
+2026-12-06 08:41:07 IST  GET /ui-api/branding -> 200  resp={"address":{"county":"Dilbery","line1":"Shady Meadows B&B","line2":"Shadows valley","postCode":"N1 1AA","postTown":"Newingtonfordburyshire"},"contact":{"email":"fake@fakeemail.com","name":"Shady Meadows B&B","phone":"012345678901"},"description":"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave.

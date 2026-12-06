@@ -1,0 +1,30 @@
+# Admin UI step "bookings2"  started 2026-12-06 08:46:00 IST  (Playwright 1.61.1, Microsoft Edge headless, Windows 11)
+created room P0963 (£100) -> 201 id 4
+guest booking 2 nights via website endpoint -> 201 id 4; guest would see £100 x 2 + £25 + £15 = £240
+A) admin room page booking row (First, Last, Price, Deposit, In, Out): Testa Probington 200 false 2029-06-10 2029-06-12 
+B) after room price £100 -> £150 (202), same booking row: Testa Probington 300 false 2029-06-10 2029-06-12 
+C) edit mode fields: firstname=Testa ; lastname=Probington ; text=10/06/2029 ; text=12/06/2029
+C) set checkout field #-1 of 4 to 2029-06-08 (checkin stays 2029-06-10)
+C) confirm control: <span class="fa fa-check confirmBookingEdit" style="padding-right: 10px;"></span>
+C) after confirm: alert=(none) | row: Testa Probington 300 false 2029-06-10 2029-06-12 
+C) stored booking: {"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":4,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}
+D) report: events visible this month: 0, "+more" buttons: 0
+cleanup: booking 202, room 202
+
+--- API calls made by the page ---
+2026-12-06 08:46:02 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:46:02 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:46:02 IST  GET /ui-api/booking/?roomid=4 -> 308  resp=
+2026-12-06 08:46:02 IST  GET /ui-api/room/4 -> 200  resp={"accessible":false,"description":"Made-up room for the admin booking check","features":["WiFi"],"image":"/images/room2.jpg","roomName":"P0963","roomPrice":100,"roomid":4,"type":"Double"}
+2026-12-06 08:46:03 IST  GET /ui-api/booking?roomid=4 -> 200  resp={"bookings":[{"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":4,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}]}
+2026-12-06 08:46:04 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:46:04 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:46:04 IST  GET /ui-api/booking/?roomid=4 -> 308  resp=
+2026-12-06 08:46:05 IST  GET /ui-api/booking?roomid=4 -> 200  resp={"bookings":[{"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":4,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}]}
+2026-12-06 08:46:05 IST  GET /ui-api/room/4 -> 200  resp={"accessible":false,"description":"Made-up room for the admin booking check","features":["WiFi"],"image":"/images/room2.jpg","roomName":"P0963","roomPrice":150,"roomid":4,"type":"Double"}
+2026-12-06 08:46:07 IST  GET /ui-api/booking/?roomid=4 -> 308  resp=
+2026-12-06 08:46:07 IST  PUT /ui-api/booking/4 -> 200  req={"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":4,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}  resp={"success":true}
+2026-12-06 08:46:07 IST  GET /ui-api/booking?roomid=4 -> 200  resp={"bookings":[{"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":4,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":4}]}
+2026-12-06 08:46:09 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:46:09 IST  GET /ui-api/message/count -> 200  resp={"count":3}
+2026-12-06 08:46:10 IST  GET /ui-api/report -> 200  resp={"report":[{"end":"2026-02-05","start":"2026-02-01","title":"James Dean - Room: 101"},{"end":"2026-02-04","start":"2026-02-02","title":"Erica Bowthorpe - Room: 102"},{"end":"2026-03-05","start":"2026-03-01","title":"Timothy Barrow - Room: 103"},{"end":"2029-06-12","start":"2029-06-10","title":"Testa Probington - Room: P0963"}]}

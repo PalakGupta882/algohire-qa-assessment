@@ -9,6 +9,7 @@ Every file has the time (IST), the request and the response, or a screenshot. To
 | `api/apidoc_api_data.js` | The API's own documentation data, used for the doc comparisons | downloaded from `/apidoc/api_data.js` |
 | `compare/CMP-00..10.txt` | Website booking request captured in the browser, then replayed with variations | browser capture + `tools/site-booking-variations.js` |
 | `admin/ADM-01..11.txt` | Admin state checks: create, duplicate, book, edit, delete a room | `tools/admin-state-probes.js` |
+| `admin-ui/*.txt`, `admin-ui/S2B-*.png` | Admin pages walk (6 Dec): each step's notes, the API calls the page made, and screenshots | `node tools/admin-ui.js <map|rooms|bookings2|editdates|messages|session>` |
 | `web/permissions/PERM-01..15.txt` | Which admin endpoints answer without login | `tools/site-probe.js` |
 | `web/messages/MSG-01..13.txt` | Contact form boundary values | `tools/site-message-boundaries.js` |
 | `web/WEB-*.jpg/png/gif/txt` (WEB-10: admin login page shows Logout) | Screenshots, the GIF recording, accessibility scan, Playwright output | Edge + `tools/*.js` |
@@ -28,9 +29,11 @@ Every file has the time (IST), the request and the response, or a screenshot. To
 | BUG-08 | `api/API-18.txt`, `API-22.txt`, `API-24.txt`, `API-25.txt`, `API-36.txt`, `API-41.txt`, `API-51.txt` |
 | BUG-09 | `api/API-43.txt` to `API-50.txt` |
 | BUG-10 | `api/API-15.txt`, `API-42.txt`, `API-01.txt`, `API-20.txt`, `api/apidoc_api_data.js` |
-| BUG-11 | `web/WEB-04-contact-long-name-silent-500.gif`, `web/WEB-04-contact-long-name-no-feedback.jpg`, `web/messages/MSG-09.txt`, `MSG-12.txt`, `MSG-13.txt` |
+| BUG-11 | `web/WEB-04-contact-long-name-silent-500.gif`, `web/WEB-04-contact-long-name-no-feedback.jpg`, `web/messages/MSG-09.txt`, `MSG-12.txt`, `MSG-13.txt`, `admin-ui/S2B-messages-a-list.png`, `admin-ui/messages.txt` |
 | BUG-12 | `web/WEB-08-BUG-12-booking-errors-without-field-names.png`, `web/WEB-08-BUG-12-booking-errors.txt` |
 | BUG-13 | `web/WEB-09-BUG-13-accessibility-scan.txt` |
 | BUG-14 | `sql/query-output.txt` (A06, A07, Q3, Q3b, constraint check), `admin/ADM-03.txt` |
 | BUG-15 | `sql/query-output.txt` (A09, A11, A12) |
-| BUG-16 | `compare/CMP-00-request-captured-from-website.txt`, `admin/ADM-06.txt`, `admin/ADM-08.txt`, `web/WEB-03-ui-booking-confirmed.jpg` |
+| BUG-16 | `admin-ui/bookings2.txt`, `admin-ui/S2B-bookings2-a-price-200.png`, `admin-ui/S2B-bookings2-b-price-after-room-change.png`, `compare/CMP-00-request-captured-from-website.txt`, `admin/ADM-08.txt`, `web/WEB-03-ui-booking-confirmed.jpg` |
+| BUG-17 | `admin-ui/session.txt`, `admin-ui/map.txt` |
+| BUG-18 | `admin-ui/rooms.txt`, `admin-ui/S2B-rooms-a-empty-create.png`, `S2B-rooms-b-text-price.png`, `S2B-rooms-g-after-delete.png`, `admin-ui/editdates.txt`, `S2B-editdates-b-after-confirm.png` |

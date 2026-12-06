@@ -1,0 +1,19 @@
+# Admin UI step "bookings"  started 2026-12-06 08:43:33 IST  (Playwright 1.61.1, Microsoft Edge headless, Windows 11)
+Guest booking via website endpoint: 201 {"bookingdates":{"checkin":"2029-06-10","checkout":"2029-06-12"},"bookingid":9,"depositpaid":false,"firstname":"Testa","lastname":"Probington","roomid":1}
+Admin room 1 page, my booking row: Testa Probington 200 false 2029-06-10 2029-06-12 
+row html: <div class="detail booking-1"><div class="row"><div class="col-sm-2"><p>Testa</p></div><div class="col-sm-2"><p>Probington</p></div><div class="col-sm-1"><p>200</p></div><div class="col-sm-2"><p>false</p></div><div class="col-sm-2"><p>2029-06-10</p></div><div class="col-sm-2"><p>2029-06-12</p></div><div class="col-sm-1"><span class="fa fa-pencil bookingEdit" style="padding-right: 10px;"></span><span class="fa fa-trash bookingDelete"></span></div></div></div>
+edit inputs: 
+edit row html: -
+after saving checkout 2029-06-08 (before checkin 2029-06-10): alert=(none) | row: -
+stored booking now: 
+cleanup: deleted my booking 9 -> 404
+
+--- API calls made by the page ---
+2026-12-06 08:43:35 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:43:35 IST  GET /ui-api/message/count -> 200  resp={"count":2}
+2026-12-06 08:43:35 IST  GET /ui-api/booking/?roomid=1 -> 308  resp=
+2026-12-06 08:43:35 IST  GET /ui-api/room/1 -> 200  resp={"accessible":true,"description":"Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.","features":["TV","WiFi","Safe"],"image":"/images/room1.jpg","roomName":"101","roomPrice":100,"roomid":1,"type":"Single"}
+2026-12-06 08:43:36 IST  GET /ui-api/booking?roomid=1 -> 200  resp={"bookings":[{"bookingdates":{"checkin":"2026-02-01","checkout":"2026-02-05"},"bookingid":1,"depositpaid":true,"firstname":"James","lastname":"Dean","roomid":1},{"bookingdates":{"checkin":"2026-12-06","checkout":"2026-12-07"},"bookingid":4,"depositpaid":false,"firstname":"Test","lastname":"User","roomid":1},{"bookingdates":{"checkin":"2027-01-03","checkout":"2027-01-05"},"bookingid":5,"depositpaid
+2026-12-06 08:44:40 IST  POST /ui-api/auth/validate -> 200  req={"token":"<redacted>"}  resp={"valid":true}
+2026-12-06 08:44:41 IST  GET /ui-api/message/count -> 200  resp={"count":2}
+2026-12-06 08:44:41 IST  GET /ui-api/report -> 200  resp={"report":[{"end":"2026-02-05","start":"2026-02-01","title":"James Dean - Room: 101"},{"end":"2026-02-04","start":"2026-02-02","title":"Erica Bowthorpe - Room: 102"},{"end":"2026-03-05","start":"2026-03-01","title":"Timothy Barrow - Room: 103"}]}

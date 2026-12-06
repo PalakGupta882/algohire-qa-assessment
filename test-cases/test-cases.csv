@@ -8,7 +8,7 @@
 "TC-UI03","Reservation page","Unknown or deleted room shows a clear ""not found"" state","Room id 4 does not exist","1. Open /reservation/4?checkin=2027-10-01&checkout=2027-10-03
 2. Wait 30 s","Room id of a deleted room","Friendly ""room not available"" message with a link home within 5 s","P2","Negative","UI","","FAIL 05-Dec: spinner forever, no header or way back (BUG-03, WEB-05)"
 "TC-UI04","Home / rooms","Room card with an unreachable image still looks complete and is distinguishable","A room whose image URL does not load","1. Check Availability for dates where that room is free
-2. Look at its card","Room 8473 (image on an external host)","Placeholder image; card shows room name/number so two ""Single"" rooms can be told apart","P3","Edge","UI","","FAIL 05-Dec: broken image with alt text, two identical ""Single"" cards (session 1 note S1-6)"
+2. Look at its card","Room 8473 (image on an external host)","Placeholder image; card shows room name/number so two ""Single"" rooms can be told apart","P3","Edge","UI","","FAIL 05-Dec: broken image, two identical ""Single"" cards (S1-6). Cause found 06-Dec: admin create form saves a hard-coded external image (S2-9)"
 "TC-UI05","Reservation calendar","Calendar opens on the month of the chosen check-in and marks booked nights","Room 1 has a booking today","1. Open /reservation/1?checkin=2029-05-01&checkout=2029-05-03
 2. Look at the calendar","Stay 1-3 May 2029","Calendar shows May 2029 with the chosen nights highlighted; booked nights say ""Unavailable""","P2","Positive","UI","","FAIL 05-Dec: opens on December 2026 (WEB-07-mobile-reservation.png)"
 "TC-UX01","Booking form","Empty booking form shows validation errors and creates nothing","Reservation page open, Reserve Now clicked once","1. Leave all fields empty
@@ -36,18 +36,18 @@
 "TC-F06","Booking rules","Checkout before check-in is rejected with a validation message","None","1. Send the website booking request with checkout before checkin","checkin 2027-08-05, checkout 2027-08-03","400 with ""Checkout must be after check-in""","P1","Negative","Functional","","PARTIAL 05-Dec: rejected, but 409 ""Failed to create booking"" (CMP-03)"
 "TC-F07","Admin login","Admin login: valid credentials open the admin area; wrong password is refused","Credentials from SITE_ADMIN_* env vars","1. /admin, valid login
 2. Logout
-3. Login with a wrong password","Wrong password ""wrong-pass""","Valid: rooms page; wrong: error message, no token cookie, 401","P0","Positive","Functional","","PARTIAL 05-Dec: API wrong password gives 403 (PERM-07); UI step for the candidate"
+3. Login with a wrong password","Wrong password ""wrong-pass""","Valid: rooms page; wrong: error message, no token cookie, 401","P0","Positive","Functional","","PARTIAL: API wrong password gives 403 (PERM-07); admin pages reached after API login 06-Dec; logout leaves the token valid (BUG-17)"
 "TC-F08","Admin rooms","Admin creates a room and it is published to the room API","Logged in as admin","1. Create room: number, Family, accessible, £120, WiFi+TV
-2. GET /ui-api/room","Room ""Q<4 digits>"", £120","Room in admin list and in /ui-api/room with the same fields","P1","Positive","Functional","YES: Admin-to-public contract that every room change depends on; API level, seconds to run.","PASS 05-Dec via admin API (evidence/admin/ADM-01, ADM-02)"
+2. GET /ui-api/room","Room ""Q<4 digits>"", £120","Room in admin list and in /ui-api/room with the same fields","P1","Positive","Functional","YES: Admin-to-public contract that every room change depends on; API level, seconds to run.","PASS 05-Dec via admin API (ADM-01, ADM-02) and 06-Dec via the admin page (evidence/admin-ui/rooms.txt)"
 "TC-F09","Admin rooms","Admin edits a room price and the public room shows it","Room from TC-F08","1. Change price £120 > £95
-2. Open the room on the public side","£95","Public room and price summary use £95","P1","Positive","Functional","","PASS 05-Dec via admin API (ADM-06, ADM-07)"
-"TC-F10","Admin rooms","Room numbers must be unique","Room ""Q3879"" exists","1. Create another room with number ""Q3879""","Duplicate number","Rejected: ""Room number already exists""","P1","Negative","Functional","","FAIL 05-Dec: second room created (ADM-03); same problem in the data (BUG-14)"
+2. Open the room on the public side","£95","Public room and price summary use £95","P1","Positive","Functional","","PASS 05-Dec via admin API (ADM-06, ADM-07) and 06-Dec via the admin page"
+"TC-F10","Admin rooms","Room numbers must be unique","Room ""Q3879"" exists","1. Create another room with number ""Q3879""","Duplicate number","Rejected: ""Room number already exists""","P1","Negative","Functional","","FAIL: second room created via API 05-Dec (ADM-03) and via the admin page 06-Dec, no warning (S2B-rooms-d); same problem in the data (BUG-14)"
 "TC-F11","Admin rooms","Deleting a room that has future bookings is blocked or handled","Room with a booking 1-3 Oct 2027","1. Delete the room
 2. Look up the booking
 3. Open the room page","Booking made via the website","Delete blocked with a warning (or bookings moved/cancelled and the guest told)","P1","Negative","Functional","YES: State bug across admin and public; API setup/teardown makes it fast and repeatable.","FAIL 05-Dec: room deleted, booking left pointing to it, room page spins (BUG-03)"
 "TC-F12","Admin messages","New contact message shows as unread; opening it marks it read","Logged in as admin","1. Send a contact message
 2. Admin > Messages
-3. Open it","Message from TC-UX03","Appears bold/unread with count +1; after opening, count -1 and message shown in full","P1","Positive","Functional","","Not run (admin UI)"
+3. Open it","Message from TC-UX03","Appears bold/unread with count +1; after opening, count -1 and message shown in full","P1","Positive","Functional","","PASS 06-Dec: unread row bold, badge 4 > 3 after opening (evidence/admin-ui/messages.txt)"
 "TC-N01","Booking form","First and last name length boundaries","Reservation form open","1. Try 2, 3, 18, 19 chars for first name
 2. Try 2, 3, 30, 31 for last name","e.g. ""Ab"", ""Abc"", 18 x ""a"", 19 x ""a""","Below min and above max rejected with a named message; limits accepted","P2","Edge","Negative and edge","","Not run"
 "TC-N02","Booking + contact","Phone number length and format","None","1. Submit phone with 10, 11, 21, 22 chars
@@ -55,7 +55,7 @@
 "TC-N03","Contact form","Message length boundaries 20-2000","None","1. Send messages of 19, 20, 2000, 2001 chars","19/20/2000/2001 characters","19 and 2001 rejected with the length message; 20 and 2000 accepted","P2","Edge","Negative and edge","YES: Data-driven boundary table (19/20/2000/2001); rules drift easily, machines check them best.","PASS 05-Dec (evidence/web/messages/MSG-01..03)"
 "TC-N04","Contact form","Very long name is limited with a clear message","None","1. Send name of 255, then 256 chars","255 x ""N"", 256 x ""N""","255 accepted; 256 rejected with 400 ""Name max 255"" (UI limits input)","P2","Edge","Negative and edge","","FAIL 05-Dec: 256 gives 500 ""Failed to create message"" (MSG-12/13, BUG-11)"
 "TC-N05","Contact form","Unicode, apostrophes and emoji are kept as typed","None","1. Send name ""Zoë O'Brien-Ünal"", subject with ""é — 🙂""
-2. View it in admin","Unicode text","Saved and shown exactly as typed in admin","P2","Edge","Negative and edge","","PARTIAL 05-Dec: accepted (MSG-10); admin display not checked"
+2. View it in admin","Unicode text","Saved and shown exactly as typed in admin","P2","Edge","Negative and edge","","PASS: accepted 05-Dec (MSG-10); shown exactly as typed in admin 06-Dec (S2B-messages-b-open-unicode.png)"
 "TC-N06","Booking","Double-click on Reserve Now creates one booking","Filled valid booking form","1. Double-click Reserve Now
 2. Check admin bookings for the room","Guest: Testa Probington, testa.probington@example.com, 01234567890 (made-up)","Exactly one booking; button disabled after first click; no error shown after success","P1","Edge","Negative and edge","","Not run"
 "TC-N07","Booking rules","Past dates and absurd stays cannot be booked","None","1. Open /reservation/2?checkin=2020-01-10&checkout=2020-01-12 and book
@@ -65,15 +65,15 @@
 3. Compare rendered ""Book now"" links with the /ui-api/room response the page received","Random 2029-30 stay","Card count = rooms in the API response","P0","Positive","Integration","YES: Guards BUG-01 (rooms hidden from guests); compares the page with the API response it received. Automated.","FAIL 05-Dec (automated, expected-fail on BUG-01: 5 vs 3)"
 "TC-I02","Admin to public","A room created in admin can be found and booked on the public site","Admin creates room (TC-F08)","1. Open home
 2. Check Availability for free dates
-3. Look for the new room","Room from TC-F08","New room listed and bookable","P1","Positive","Integration","","FAIL 05-Dec: in API, never on the page (BUG-01)"
+3. Look for the new room","Room from TC-F08","New room listed and bookable","P1","Positive","Integration","","FAIL: in API, never on the page (BUG-01); repeated from the admin page 06-Dec (S2B-rooms-e)"
 "TC-I03","UI vs API vs admin","The total the guest saw is stored with the booking and visible to admin","TC-F03 booking","1. Note the price summary total
 2. Capture POST /ui-api/booking
-3. Admin GET /api/booking?roomid=1","Total £240","Booking record holds £240 (or nights + rate) and admin sees it","P1","Positive","Integration","","FAIL 05-Dec: no price sent or stored (BUG-16)"
+3. Admin GET /api/booking?roomid=1","Total £240","Booking record holds £240 (or nights + rate) and admin sees it","P1","Positive","Integration","","FAIL 06-Dec: no price stored; admin shows 200 vs guest £240, then 300 after a room price change (BUG-16)"
 "TC-NF01","Accessibility","Images, fields and icon links are usable with a screen reader (WCAG 2.2 A)","None","1. Inspect alt text of room images
 2. Check label links of all inputs
 3. Check names of icon links/buttons
 4. Tab through the booking form","Home and reservation pages","Correct alt per room; every field labelled; every icon link named; logical tab order","P2","Non-functional","Non-functional","","FAIL 05-Dec (BUG-13, WEB-09)"
 "TC-NF02","Security basics","Guest personal data is only readable after admin login","A contact message exists","1. GET /api/message and /api/message/{id} with no cookie
-2. PUT .../read and DELETE with no cookie","Made-up message ""Privacy Probe""","All return 401/403; no names, emails or phones","P0","Negative","Non-functional","YES: Privacy regression check: 2 API calls, no UI, catches BUG-02 coming back.","FAIL 05-Dec: reads open, writes protected (BUG-02, PERM-09..13)"
+2. PUT .../read and DELETE with no cookie","Made-up message ""Privacy Probe""","All return 401/403; no names, emails or phones","P0","Negative","Non-functional","YES: Privacy regression check: 2 API calls, no UI, catches BUG-02 coming back.","FAIL 05-Dec: reads open, writes protected (BUG-02, PERM-09..13); 06-Dec: token still valid after logout (BUG-17)"
 "TC-NF03","Performance (perceived)","Pages and form submits respond fast enough","Normal network","1. Time home load and room list
 2. Time booking and contact submits","DevTools Network timings","Room list < 2 s; submit result or error < 5 s","P2","Non-functional","Non-functional","","PARTIAL 05-Dec: room list 0.56 s; failed contact submit took 20+ s (BUG-11)"
