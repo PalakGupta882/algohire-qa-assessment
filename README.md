@@ -1,6 +1,6 @@
 # QA take-home assessment: Algohire QA Engineer
 
-**Candidate:** Palak Gupta · QA Engineer (fresher) take-home for Algohire Technologies
+**Candidate:** Palak Gupta · QA Engineer (fresher) take-home for Algohire Technologies · Repository: https://github.com/PalakGupta882/algohire-qa-assessment
 
 Testing of the **Shady Meadows B&B** website (`automationintesting.online`), the **Restful-booker API** (`restful-booker.herokuapp.com`) and the provided **booking database**, done on **5 Dec 2026 (IST)**.
 

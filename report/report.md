@@ -1,7 +1,7 @@
 # QA take-home assessment report
 
 **Shady Meadows B&B website · Restful-booker API · booking data audit**
-Candidate: Palak Gupta · Algohire QA Engineer · Testing done 5–6 Dec 2026 (IST) · Repository: _&lt;repo link&gt;_
+Candidate: Palak Gupta · Algohire QA Engineer · Testing done 5–6 Dec 2026 (IST) · Repository: https://github.com/PalakGupta882/algohire-qa-assessment
 
 | Item | Value |
 |---|---|
