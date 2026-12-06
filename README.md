@@ -4,7 +4,7 @@
 
 Testing of the **Shady Meadows B&B** website (`automationintesting.online`), the **Restful-booker API** (`restful-booker.herokuapp.com`) and the provided **booking database**, done on **5 Dec 2026 (IST)**.
 
-**Walkthrough video (3 min):** _&lt;add Google Drive / Loom link with view access&gt;_
+**Walkthrough video (2 min 12 s, captioned):** https://drive.google.com/file/d/1A2yOxPhFl3NSGidfVk-EoEV9dShtoNLd/view?usp=sharing
 
 ## Deliverables
 
@@ -65,6 +65,6 @@ All 18 are in the report with steps, expected-result source, severity/priority r
 
 ## AI tools used
 
-I used Claude Code (Anthropic) as a pair: it drove the browser and the API scripts with me, and drafted the documents, the collection, the SQL runner and the Playwright tests.
+I used Claude Code (Anthropic) as a pair: it drove the browser and the API scripts with me, drafted the documents, the collection, the SQL runner and the Playwright tests, and scripted the captioned walkthrough recording (a live run, not an edit).
 Every finding comes from a request, screen or query run against the live systems on 5 Dec 2026, with the evidence and timestamp in `evidence/`. None comes from public write-ups.
 I checked the output by re-running each bug myself (Newman, `SHOW_BUG=1` Playwright, the scripts in `tools/`), running every SQL query on PostgreSQL, and reviewing every test case and report line.
